@@ -1,5 +1,14 @@
 Ideas and thoughts on future features.
 
+# Restrict Assignment Expressions
+Assignment is generally bad and allowing arbitrary assignments in expressions can make code difficult to reason about. However, without fundamental changes to the entire language, we need assignment. Therefore, assignment expressions should be restricted to top level statements and disallowed in primary expressions. This is how assignment is used 99% of the time, so such a change should effect fairly little code.
+
+For implementation, making assignment a statement may be the way to go, as it will be restricted correctly. Translation to ECMAScript would also be trivial.
+
+## TODO
+* Are there any cases where existing behavior cannot be replicated using only top level assignments? Usually, fancy use of assignment is just a LOC optimization.
+
+
 # Better support for variadic functions
 Javascript supports variadic functions using the magic 'arguments'
 variable, but they are generally annoying to work with. Khepri can make
@@ -107,6 +116,4 @@ Usage of example module:
 
     import math.simple [add = addition, sub] = math;
     var result = math.addition(3, math.sub(7, 9));
-
-
 
