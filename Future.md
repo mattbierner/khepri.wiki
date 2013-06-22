@@ -5,9 +5,65 @@ Assignment is generally bad and allowing arbitrary assignments in expressions ca
 
 For implementation, making assignment a statement may be the way to go, as it will be restricted correctly. Translation to ECMAScript would also be trivial.
 
-### TODO
+**TOOD**
 * Are there any cases where existing behavior cannot be replicated using only top level assignments? Usually, fancy use of assignment is just a LOC optimization.
 
+# Eliminating semicolons
+Automatic semicolon insertion is bad, but explicitly using semicolons is also not great. Ideally, semicolons can be eliminated while retaining Khepri's use of whitespace. New syntax for statements with optional values, like return, would be required;
+
+# Eliminating commas
+This would hard as the ECMASscript grammar is ambiguous without. Just as an exampleL
+
+    var f = \x y -> x[0] + y[0];
+    f([1 2 3] [1]); // what is meant here? Call f with one argument, 2, or call it with two array arguments?
+
+Similar problems exist with numbers, expressions, and objects. Eliminating them just from parameter lists would be easy but make the language more inconsistent. Overall, the benefit is not clear as commas do make intent clear can also make code easier to read.
+
+# Match expression
+Add expression to test a value against a set of patterns. More powerful than switch case and it can be used as an expression. A poor current alternative is using object literal:
+
+    // Current solution matching only on string keys, no default values
+    var f = \x -> { 'a': 3, 'b': 5 }[x.type];
+     
+    // hypothetical syntax
+    var f = \x -> match (x.type) { 'a': 3, 'b': 5, default: 4 };
+
+The expected behavior when no match is found is not clear, perhaps reduce to undefined? Fallthough would not be allowed.
+
+    var fib = \x -> match (x) { 0: 0, 1: 1, default: fib(x - 1) + fib(x - 2) };
+
+Matches as functions. Regular functions could be expressed as a match with 1 case:
+    var fib = match {
+        0 -> 0,
+        1 -> 1,
+        \x -> fib(x - 1) + fib(x - 2) // capture x from first element of argument list
+    };
+
+
+# Value unpacking
+Support for simple unpacking of values can make code cleaner and easier to understand.All unpacking would happen at runtime and not be type enforced. Two simple cases exist, array index and object keys, where arrays are really just special cases of objects. A first implementation would restrict unpacking to functions. Later iterations could add support in other areas, such as variable declarations. More advanced unpacking patterns could also be introduced.
+
+A new type of node is introduced, the pattern. Function parameter lists are lists of patterns and identifiers are the most simple pattern. All unpacking would happen by value.
+
+The array unpack pattern extracts array values by index:
+
+    var addLeading = \[first, second] -> first + second;
+    addLeading([1, 2, 3, 4]); // 3
+    
+    // translation
+    var addLeading = \arr -> { var first = arr[0], second = arr[1]; return first + second; };
+
+The object unpack pattern extracts object values by key:
+    var f = \{'x': x_val, 'y': y_val} -> x_val + y_val;
+    addLeading({'x': 3, 'y': 4, 'z': 5}); // 7
+    
+    // translation
+    var f = \obj -> {var x_val = obj.x, y_val = obj.y; return x_val + y_val; };
+
+One future consideration would be to allow both unpacking and access to the original value. This introduces new concerns however and would require explicitly unpacking values before evaluating function bodies so that changes to the original value do no effect the unpacked values.
+
+    // Possible syntax
+    var f = \arr[first] -> arr.length ? [first, f(arr.slice(1))] ? [];
 
 # Better support for variadic functions
 Javascript supports variadic functions using the magic 'arguments'
@@ -116,4 +172,3 @@ Usage of example module:
 
     import math.simple [add = addition, sub] = math;
     var result = math.addition(3, math.sub(7, 9));
-
