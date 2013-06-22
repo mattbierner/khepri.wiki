@@ -5,7 +5,7 @@ Assignment is generally bad and allowing arbitrary assignments in expressions ca
 
 For implementation, making assignment a statement may be the way to go, as it will be restricted correctly. Translation to ECMAScript would also be trivial.
 
-## TODO
+### TODO
 * Are there any cases where existing behavior cannot be replicated using only top level assignments? Usually, fancy use of assignment is just a LOC optimization.
 
 
