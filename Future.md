@@ -1,13 +1,4 @@
 Ideas and thoughts on future features.
-
-# Restrict Assignment Expressions
-Assignment is generally bad and allowing arbitrary assignments in expressions can make code difficult to reason about. However, without fundamental changes to the entire language, we need assignment. Therefore, assignment expressions should be restricted to top level statements and disallowed in primary expressions. This is how assignment is used 99% of the time, so such a change should effect fairly little code.
-
-For implementation, making assignment a statement may be the way to go, as it will be restricted correctly. Translation to ECMAScript would also be trivial.
-
-**TOOD**
-* Are there any cases where existing behavior cannot be replicated using only top level assignments? Usually, fancy use of assignment is just a LOC optimization.
-
 # Eliminating semicolons
 Automatic semicolon insertion is bad, but explicitly using semicolons is also not great. Ideally, semicolons can be eliminated while retaining Khepri's use of whitespace. New syntax for statements with optional values, like return, would be required;
 
