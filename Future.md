@@ -1,10 +1,39 @@
 Ideas and thoughts on future features.
 
+# With Pipelining
+Inspired by F#, repurpose the with keyword to be an operator used for function chaining.
+
+    var sqrsGt10 = with (map, \x -> x * x) with (filter, \x -> (x > 10));
+    [1, 2, 3, 4, 5] with (nu.from) with (nu.toArray); // [16, 25]
+    
+    // Translations
+    with (f); // \x -> f(x);
+    3 with (f); // (\x -> f(x))(3) // f(3)
+    with (f) with (g); // (\x -> (\y -> g(y))(f(x))) // \x -> g(f(x))
+    3 with (f) with (g); // (\x -> (\y -> g(y))(f(x)))(3) // g(f(3))
+    
+     with (f, 10); // \x -> f(10, x);
+     3 with (f, 10); // (\x -> f(10, x))(3);
+
+This shows two use cases: direct application where the result is evaluated immediately and the creation of new 
+composed functions. With should also support automatic currying of parameters for convince as only a single arg can be threaded through functions.
+
+Eliminating the parenthesis would be nice but could introduce language ambiguities:
+    
+    // Ambiguous bad example
+    [3 with f, 29]
+    // Is this
+    [(3 with f, 29)]
+    // or
+    [(3 with f), 29]
+
+The syntax `3 with f(29)` was also considered by seems inconsistent with the rest of the language, especially if the with operator is used on the result of a function: `with (f(10, 3), 10)`.
+
 # Eliminating semicolons
 Automatic semicolon insertion is bad, but explicitly using semicolons is also not great. Ideally, semicolons can be eliminated while retaining Khepri's use of whitespace. New syntax for statements with optional values, like return, would be required;
 
 # Eliminating commas
-This would hard as the ECMASscript grammar is ambiguous without. Just as an exampleL
+This would hard as the ECMASscript grammar is ambiguous without them. Just as an exampleL
 
     var f = \x y -> x[0] + y[0];
     f([1 2 3] [1]); // what is meant here? Call f with one argument, 2, or call it with two array arguments?
