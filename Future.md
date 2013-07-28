@@ -1,4 +1,5 @@
 Ideas and thoughts on future features.
+
 # Eliminating semicolons
 Automatic semicolon insertion is bad, but explicitly using semicolons is also not great. Ideally, semicolons can be eliminated while retaining Khepri's use of whitespace. New syntax for statements with optional values, like return, would be required;
 
@@ -29,32 +30,6 @@ Matches as functions. Regular functions could be expressed as a match with 1 cas
         1 -> 1,
         \x -> fib(x - 1) + fib(x - 2) // capture x from first element of argument list
     };
-
-
-# Value unpacking
-Support for simple unpacking of values can make code cleaner and easier to understand.All unpacking would happen at runtime and not be type enforced. Two simple cases exist, array index and object keys, where arrays are really just special cases of objects. A first implementation would restrict unpacking to functions. Later iterations could add support in other areas, such as variable declarations. More advanced unpacking patterns could also be introduced.
-
-A new type of node is introduced, the pattern. Function parameter lists are lists of patterns and identifiers are the most simple pattern. All unpacking would happen by value.
-
-The array unpack pattern extracts array values by index:
-
-    var addLeading = \[first, second] -> first + second;
-    addLeading([1, 2, 3, 4]); // 3
-    
-    // translation
-    var addLeading = \arr -> { var first = arr[0], second = arr[1]; return first + second; };
-
-The object unpack pattern extracts object values by key:
-    var f = \{'x': x_val, 'y': y_val} -> x_val + y_val;
-    addLeading({'x': 3, 'y': 4, 'z': 5}); // 7
-    
-    // translation
-    var f = \obj -> {var x_val = obj.x, y_val = obj.y; return x_val + y_val; };
-
-One future consideration would be to allow both unpacking and access to the original value. This introduces new concerns however and would require explicitly unpacking values before evaluating function bodies so that changes to the original value do no effect the unpacked values.
-
-    // Possible syntax
-    var f = \arr[first] -> arr.length ? [first, f(arr.slice(1))] ? [];
 
 # Better support for variadic functions
 Javascript supports variadic functions using the magic 'arguments'
