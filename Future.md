@@ -11,13 +11,14 @@ Inspired by F#, repurpose the with keyword to be an operator used for function c
     stream.toArray(sqrsGt10(stream.from([1, 2, 3, 4, 5])));
 
 Translations:
+
     with (f); // \x -> f(x);
     3 with (f); // (\x -> f(x))(3) // f(3)
     with (f) with (g); // (\x -> (\y -> g(y))(f(x))) // \x -> g(f(x))
     3 with (f) with (g); // (\x -> (\y -> g(y))(f(x)))(3) // g(f(3))
     
-     with (f, 10); // \x -> f(10, x);
-     3 with (f, 10); // (\x -> f(10, x))(3);
+    with (f, 10); // \x -> f(10, x);
+    3 with (f, 10); // (\x -> f(10, x))(3);
 
 This shows two use cases: direct application where the result is evaluated immediately and the creation of new 
 composed functions. With should also support automatic currying of parameters for convince as only a single arg can be threaded through functions.
