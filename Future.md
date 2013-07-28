@@ -61,6 +61,7 @@ The expected behavior when no match is found is not clear, perhaps reduce to und
     var fib = \x -> match (x) { 0: 0, 1: 1, default: fib(x - 1) + fib(x - 2) };
 
 Matches as functions. Regular functions could be expressed as a match with 1 case:
+
     var fib = match {
         0 -> 0,
         1 -> 1,
