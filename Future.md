@@ -18,6 +18,8 @@ Inspired by F#, repurpose the with keyword to be an operator used for function c
 This shows two use cases: direct application where the result is evaluated immediately and the creation of new 
 composed functions. With should also support automatic currying of parameters for convince as only a single arg can be threaded through functions.
 
+### Other Considerations
+
 Eliminating the parenthesis would be nice but could introduce language ambiguities:
     
     // Ambiguous bad example
