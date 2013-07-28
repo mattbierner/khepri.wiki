@@ -4,8 +4,8 @@ Ideas and thoughts on future features.
 Inspired by F#, repurpose the with keyword to be an operator used for function chaining.
 
     var sqrsGt10 = with (map, \x -> x * x) with (filter, \x -> (x > 10));
-    [1, 2, 3, 4, 5] with (nu.from) with (nu.toArray); // [16, 25]
-    
+    [1, 2, 3, 4, 5] with (nu.from) with (sqrsGt10) with (nu.toArray); // [16, 25]
+
     // Translations
     with (f); // \x -> f(x);
     3 with (f); // (\x -> f(x))(3) // f(3)
