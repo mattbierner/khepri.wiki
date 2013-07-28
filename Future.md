@@ -1,12 +1,16 @@
 Ideas and thoughts on future features.
 
 # With Pipelining
-Inspired by F#, repurpose the with keyword to be an operator used for function chaining.
+Inspired by F#, repurpose the with keyword to be an operator used for function chaining. 
 
-    var sqrsGt10 = with (map, \x -> x * x) with (filter, \x -> (x > 10));
-    [1, 2, 3, 4, 5] with (nu.from) with (sqrsGt10) with (nu.toArray); // [16, 25]
+    var sqrsGt10 = with (stream.map, \x -> x * x) with (stream.filter, \x -> (x > 10));
+    [1, 2, 3, 4, 5] with (stream.from) with (sqrsGt10) with (stream.toArray); // [16, 25]
+    
+    // Is equivalent to:
+    var sqrsGt10 = \s -> stream.filter(\x -> (x > 10), stream.map(\x -> x * x, s));
+    stream.toArray(sqrsGt10(stream.from([1, 2, 3, 4, 5])));
 
-    // Translations
+Translations:
     with (f); // \x -> f(x);
     3 with (f); // (\x -> f(x))(3) // f(3)
     with (f) with (g); // (\x -> (\y -> g(y))(f(x))) // \x -> g(f(x))
