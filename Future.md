@@ -1,5 +1,18 @@
 Ideas and thoughts on future features.
 
+# Named Anonymous Functions
+Most browsers beside Chrome suck at displaying any sort of useful information about anonymous functions. Currently the lambda syntax does not support names.  
+
+    // possible syntax 1
+    var fac = \fac(n) -> (n === 0 ? 1 : n * fac(n - 1));
+
+    // possible syntax 2
+    var fac = fac\n -> (n === 0 ? 1 : n * fac(n - 1));
+
+    // possible syntax 3
+    var fac\n -> (n === 0 ? 1 : n * fac(n - 1));
+
+
 # Partial Application, Composition, and Pipelining
 New syntax and two new operators inspired by F#.
 
