@@ -43,11 +43,17 @@ Builtin function composition operator similar to '>>' in F# (opposite order of H
 ## Pipelining
 For function chaining, application of right to left. Combine with partial application. `|>` symbol used as example:
 
-    [1, 2, 3, 4, 5] |> stream.from |> sqrsGt10 |> stream.toArray; // [16, 25]
+    [1, 2, 3, 4, 5]
+        |> stream.from
+        |> (stream.map, \x -> x * x)
+        |> (stream.filter, \x -> x > 10)
+        |> stream.toArray; // [16, 25]
     
     // Is equivalent to:
-    var sqrsGt10 = \s -> stream.filter(\x -> (x > 10), stream.map(\x -> x * x, s));
-    stream.toArray(sqrsGt10(stream.from([1, 2, 3, 4, 5])));
+    stream.toArray(
+        stream.filter(\x -> (x > 10),
+            stream.map(\x -> x * x,
+                stream.from([1, 2, 3, 4, 5]))));
 
 Translations:
 
