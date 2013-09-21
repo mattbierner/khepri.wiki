@@ -1,10 +1,36 @@
 Ideas and thoughts on future features.
 
-# With Pipelining
-Inspired by F#, repurpose the with keyword to be an operator used for function chaining. 
+# Partial Application, Composition, and Pipelining
+New syntax and two new operators inspired by F#.
 
-    var sqrsGt10 = with (stream.map, \x -> x * x) with (stream.filter, \x -> (x > 10));
-    [1, 2, 3, 4, 5] with (stream.from) with (sqrsGt10) with (stream.toArray); // [16, 25]
+## Partial Application
+Binds a number of arguments to a given function. Uses the existing parenthesized expression syntax. Returns the result of binding the arguments the left most value.
+
+    var add = \... -> reduce(arguments, \p, c -> p + c, 0);
+    var add10 = (add, 10);
+    add10(3); // 13
+    add10(3, 5); // 18
+    
+Syntax:
+
+    (1);
+    (1);
+    
+    (f);
+    (f);
+
+    (f, x0);
+    (\...args -> f(x0, ...args));
+
+## Composition
+Builtin function composition operator similar to '>>' in F# (opposite order of Haskell's). A good symbol is needed but '>>' is used in the example.
+
+    g >> f; // (\...args -> f(g(...args)));
+
+## Pipelining
+For function chaining, application of right to left. Combine with partial application. `|>` symbol used as example:
+
+    [1, 2, 3, 4, 5] |> stream.from |> sqrsGt10 |> stream.toArray; // [16, 25]
     
     // Is equivalent to:
     var sqrsGt10 = \s -> stream.filter(\x -> (x > 10), stream.map(\x -> x * x, s));
@@ -12,29 +38,11 @@ Inspired by F#, repurpose the with keyword to be an operator used for function c
 
 Translations:
 
-    with (f); // \x -> f(x);
-    3 with (f); // (\x -> f(x))(3) // f(3)
-    with (f) with (g); // (\x -> (\y -> g(y))(f(x))) // \x -> g(f(x))
-    3 with (f) with (g); // (\x -> (\y -> g(y))(f(x)))(3) // g(f(3))
+    3 |> f; // (\x -> f(x))(3) // f(3)
+    3 |> f |> g; // (\x -> (\y -> g(y))(f(x)))(3) // g(f(3))
     
-    with (f, 10); // \x -> f(10, x);
-    3 with (f, 10); // (\x -> f(10, x))(3);
+    3 |> (f, 10); // (\x -> (f, 10)(x))(3);
 
-This shows two use cases: direct application where the result is evaluated immediately and the creation of new 
-composed functions. With should also support automatic currying of parameters for convince as only a single arg can be threaded through functions.
-
-### Other Considerations
-
-Eliminating the parenthesis would be nice but could introduce language ambiguities:
-    
-    // Ambiguous bad example
-    [3 with f, 29]
-    // Is this
-    [(3 with f, 29)]
-    // or
-    [(3 with f), 29]
-
-The syntax `3 with f(29)` was also considered by seems inconsistent with the rest of the language, especially if the with operator is used on the result of a function: `with (f(10, 3), 10)`.
 
 # Eliminating semicolons
 Automatic semicolon insertion is bad, but explicitly using semicolons is also not great. Ideally, semicolons can be eliminated while retaining Khepri's use of whitespace. New syntax for statements with optional values, like return, would be required;
