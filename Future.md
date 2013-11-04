@@ -13,56 +13,6 @@ Most browsers beside Chrome suck at displaying any sort of useful information ab
     var fac\n -> (n === 0 ? 1 : n * fac(n - 1));
 
 
-# Partial Application, Composition, and Pipelining
-New syntax and two new operators inspired by F#.
-
-## Partial Application
-Binds a number of arguments to a given function. Uses the existing parenthesized expression syntax. Returns the result of binding the arguments the left most value.
-
-    var add = \... -> reduce(arguments, \p, c -> p + c, 0);
-    var add10 = (add, 10);
-    add10(3); // 13
-    add10(3, 5); // 18
-    
-Syntax:
-
-    (1);
-    (1);
-    
-    (f);
-    (f);
-
-    (f, x0);
-    (\...args -> f(x0, ...args));
-
-## Composition
-Builtin function composition operator similar to '>>' in F# (opposite order of Haskell's). A good symbol is needed but '>>' is used in the example.
-
-    g >> f; // (\...args -> f(g(...args)));
-
-## Pipelining
-For function chaining, application of right to left. Combine with partial application. `|>` symbol used as example:
-
-    [1, 2, 3, 4, 5]
-        |> stream.from
-        |> (stream.map, \x -> x * x)
-        |> (stream.filter, \x -> x > 10)
-        |> stream.toArray; // [16, 25]
-    
-    // Is equivalent to:
-    stream.toArray(
-        stream.filter(\x -> (x > 10),
-            stream.map(\x -> x * x,
-                stream.from([1, 2, 3, 4, 5]))));
-
-Translations:
-
-    3 |> f; // (\x -> f(x))(3) // f(3)
-    3 |> f |> g; // (\x -> (\y -> g(y))(f(x)))(3) // g(f(3))
-    
-    3 |> (f, 10); // (\x -> (f, 10)(x))(3);
-
-
 # Eliminating semicolons
 Automatic semicolon insertion is bad, but explicitly using semicolons is also not great. Ideally, semicolons can be eliminated while retaining Khepri's use of whitespace. New syntax for statements with optional values, like return, would be required;
 
