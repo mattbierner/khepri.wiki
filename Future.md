@@ -1,18 +1,5 @@
 Ideas and thoughts on future features.
 
-# Named Anonymous Functions
-Most browsers beside Chrome suck at displaying any sort of useful information about anonymous functions. Currently the lambda syntax does not support names.  
-
-    // possible syntax 1
-    var fac = \fac(n) -> (n === 0 ? 1 : n * fac(n - 1));
-
-    // possible syntax 2
-    var fac = fac\n -> (n === 0 ? 1 : n * fac(n - 1));
-
-    // possible syntax 3
-    var fac\n -> (n === 0 ? 1 : n * fac(n - 1));
-
-
 # Eliminating semicolons
 Automatic semicolon insertion is bad, but explicitly using semicolons is also not great. Ideally, semicolons can be eliminated while retaining Khepri's use of whitespace. New syntax for statements with optional values, like return, would be required;
 
