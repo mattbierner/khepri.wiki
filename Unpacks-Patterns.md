@@ -1,38 +1,39 @@
-Khepri allows writing more concise expressions with a pattern syntax to unpack
-values into into multiple identifiers. Patterns may be used in function parameter
-lists, let expressions, and with expressions.
+Khepri introduces syntax to unpack values while binding identifiers. Unpacks allow more concise code and can be used in function parameters lists, let expressions, and with expressions.
 
-Unpack patterns effect the behavior of the generated code and have nothing
-to do with pattern matching. All effects happen at runtime.
+Unpack patterns effect the behavior of the generated code and have nothing to do with pattern matching. All effects happen at runtime.
 
 Comma separators are optional in all patterns.
 
 ## Identifier Pattern
-Same as ECMAScript. Binds argument at position to name for function body.
+Regular ECMAScript identifier name, binds a value to an identifier.
 
-    (\a b c -> [a, b, c])(1, 2); // [1,2,undefined]
-    
-    (\a, b, c -> [a, b, c])(1, 2); // [1,2,undefined]
+```
+(\a b c -> [a, b, c])(1, 2); // [1,2,undefined]
+
+(\a, b, c -> [a, b, c])(1, 2); // [1,2,undefined]
+```
 
 ## Ellipsis Pattern
-Currently used only for annotation to represent a variable number of arguments.
-It should only be used as the last pattern in a parameter list as
-future use of Ellipsis may change but will not effect this use.
+Currently used only for annotation to represent a variable number of arguments. It should only be used as the last pattern in a parameter list as future use of Ellipsis may change but will not effect this use.
 
+```
     var l = \a, ... -> [a, arguments];
+```
 
 ## Array Pattern
 Performs a runtime unpacking of a parameter. Identifiers are bound to the unpacked
 value of the paramter a the given index. 
 
-    var first = \[x] -> x;
-    var first = \arr -> arr[0];
+```
+var first = \[x] -> x;
+var first = \arr -> arr[0];
     
-    var add = \[x y] -> x + y;
-    var add = \[x, y] -> x + y;
+var add = \[x y] -> x + y;
+var add = \[x, y] -> x + y;
    
-    var add = \arr -> arr[0] + arr[1];
-    
+var add = \arr -> arr[0] + arr[1];
+```
+
 No type checks are performed so it is possible to pass in array like objects or
 invalid objects:
 
