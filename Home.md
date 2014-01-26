@@ -1,6 +1,6 @@
 ## Language
-* [Functions](lang-functions)
-* [Unpacks](lang-unpacks)
+* [Functions](functions)
+* [Unpacks](Unpack Patterns)
 
 ## Tools
 
