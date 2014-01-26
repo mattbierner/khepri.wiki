@@ -1,0 +1,108 @@
+Khepri functions are shorter and more powerful than regular ECMAScript functions. Lambda syntax for directly returning the result of an expression is supported and functions allow unpacking arguments and this bindings.
+
+Khepri does not support function declarations, all functions are expressions.
+
+## Function Syntax
+Basic functions start with `\` followed by a list of zero or more [unpacks](lang-unpacks). `->` separates the argument list from the function. There are many different forms for each part of a function that can all be used together. 
+ 
+```
+// single argument lambda function
+\x -> x + 3;
+
+// multiple argument lambda function, commas are optional
+\x y -> x + y;
+\x, y -> x + y;
+
+// No arguments
+\ -> 3;
+```
+
+The body of a function can also be a block of statements with a return value.
+
+```
+\x y -> {
+    var z = x + 10;
+    return z + y;
+};
+```
+
+Lambda functions that return an object literal must wrap the object literal in parentheses:
+
+```
+\x -> ({'x': x});
+```
+
+Functions are right associative
+```
+\x -> \y -> x / y;
+// is the same as
+\x -> (\y -> x / y);
+```
+
+### Named Functions
+A function can be named by prefixing the declaration with the `function` keyword followed by an optional identifier name.
+
+```
+// Named function expressions
+function f \x -> (x < 10 ? f(x + 1) : x);
+function f \x -> { return (x < 10 ? f(x + 1) : x); };
+```
+
+Using `function` without giving a name is also valid:
+
+```
+var f = function \x -> (x < 10 ? f(x + 1) : x);
+```
+
+Like ECMAScript functions, the function name is only in scope inside the body of the function:
+
+```
+function f \x -> (x < 10 ? f(x + 1) : x);
+f(); // error, f not in scope
+```
+
+## Arguments Pattern
+Function parameters specify arbitrary [unpacks](lang-unpacks) for the function's arguments. Besides the examples given above, function syntax also allows explicitly unpacking the arguments object.
+
+The `arguments` magic identifier is not valid in Khepri and should not be used.
+
+### Implicit Arguments Pattern
+Implicit form is a list (optionally comma separated) of zero or more patterns. This is the standard function syntax. Each pattern unpacks the argument value at its index.
+
+```
+var f = \x y {z} -> x + y + z;
+f(1, 3, {'z': 5}); // 9
+```
+
+### Explicit
+The explicit arguments unpacks also allows unpacking the `arguments` object itself. After `\`, an optional identifier pattern is followed by a parenthesized comma-optional list of patterns for the individual argument unpacks.
+
+```
+var f = \args(...) -> args.length;
+f(1, 2); // 2;
+f(1, 2, 3, 4); // 4
+```
+
+Explicit form also allows grouping function parameter between parentheses. It is useful when the a function's arguments could be visually unclear, such as a function expression inside a function call. 
+
+```
+static console;
+console.log(1, 2, \(x y z) -> x, 3, 4);
+
+
+## Fat Arrows this Unpacks
+Khepri remove the `this` expression (`this` is still a keyword) in favor of using explicit `this` bindings. The last element of an arguments pattern can optional be a `this` unpack of the form `= ID_PATTERN`. This unpacks the `this` value a function is called with using a pattern.
+
+```
+// Bind self to the `this` the function is called on.
+\x =self-> self.z + x;
+```
+
+The fat arrow ensures that `this` is always explicitly stated:
+
+```
+var Obj = function\ x =self-> { self.x = x; };
+Obj.prototype.getXGetter = \=self-> \() -> self.x;
+    
+new Obj(3).getXGetter()(); 
+```
