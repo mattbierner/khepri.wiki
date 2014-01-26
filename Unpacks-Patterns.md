@@ -92,9 +92,9 @@ dup([1, [2]]); //[1, [1, [2]]];
 Used as a top level in an object pattern, the as pattern specifies the key to unpack:
 
 ```
-    var dup = \{x#{y}} -> y;
+var dup = \{x#{y}} -> y;
     
-    // is short for;
-    var dup = \{'x': {y}} -> y;
+// is short for;
+var dup = \{'x': {y}} -> y;
 ```
 
