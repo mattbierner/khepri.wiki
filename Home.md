@@ -4,7 +4,7 @@
 * [Let Expression](let-expression)
 * [With Statement](with-statement)
 * [Packages](packages)
-* [Compose, Pipeline, and Curry-Operators](Compose,-Pipeline,-and-Curry-Operators)
+* [Compose, Pipeline, and Curry Operators](Compose,-Pipeline,-and-Curry-Operators)
 
 ## Tools
 
