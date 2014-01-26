@@ -1,6 +1,6 @@
 Khepri introduces a standardized syntax for packages. Code for different package management systems may be generated from the base package syntax.
 
-## Basic Package
+## Package Declaration
 A program may either be a regular program or a package. Packages are simple declared:
 
 ```
