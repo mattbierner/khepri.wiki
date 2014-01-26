@@ -1,3 +1,40 @@
+## Modified
+
+# Restrict Assignment and Delete Expressions
+Assignment is generally dangerous and allowing arbitrary assignments in expressions can make code difficult to reason about. However, without fundamental changes to the entire language, we need assignment. Therefore, Khepri restricts assignment and deletion to top level statements. The left hand side of assignment and delete
+expressions must be either an identifier or a member expression.
+
+In a statement, any expression may either be a normal expression or either an assignment or delete expression:
+
+```
+var a = {'x': 4};
+
+a.x = 34; // valid since used as statement
+a = {}; // also valid
+if (a = {}) {} // also valid
+
+b = a = 4; // error, assignment used in expression
+3 = 4; // error, as lhs not identifier or member expression
+```
+
+### Switch Default Clause
+The default clause in a switch statement remains optional, but must be the last clause in the switch statement.
+
+### Object Literal Keys
+Like JSON, object literal keys must be strings. ECMAScript normally allows number and identifier key values as well.
+
+### Regular Expression Literal Syntax
+Backticks are used to mark the start and the end of regular expressions instead of slashes. This eliminates the need for having two top level elements in the 
+grammar.
+
+```
+var re = `ab+c`g;
+```
+
+### Lexical Scoping, Redefinition, and Globals
+
+### Numeric Literals with Leading Decimals
+All numeric literals must begin with a digit. Literals like `.5` that are valid numbers in ECMAScript are not supported.
 
 ## Removed
 ### This expression
