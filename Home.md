@@ -5,6 +5,8 @@
 * [With Statement](with-statement)
 * [Packages](packages)
 
+* [Compose, Pipeline, and Curry-Operators](Compose,-Pipeline,-and-Curry-Operators)
+
 ## Tools
 
 ## Development
