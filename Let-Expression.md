@@ -43,7 +43,7 @@ Capture can be limited by wrapping the entire expression in parentheses:
 ```
 
 ### Unpacks
-let expression bindings may use any unpack pattern on their left hand side:
+Let expression bindings may use any [unpack pattern](lang-unpacks) on their left hand side:
 
 ```
 let
