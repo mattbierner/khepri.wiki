@@ -3,7 +3,7 @@ Khepri functions are shorter and more powerful than regular ECMAScript functions
 Khepri does not support function declarations, all functions are expressions.
 
 ## Function Syntax
-Basic functions start with `\` followed by a list of zero or more [unpacks](lang-unpacks). `->` separates the argument list from the function. There are many different forms for each part of a function that can all be used together. 
+Basic functions start with `\` followed by a list of zero or more [unpacks](unpack-patterns). `->` separates the argument list from the function. There are many different forms for each part of a function that can all be used together. 
  
 ```
 // single argument lambda function
@@ -62,7 +62,7 @@ f(); // error, f not in scope
 ```
 
 ## Arguments Pattern
-Function parameters specify arbitrary [unpacks](lang-unpacks) for the function's arguments. Besides the examples given above, function syntax also allows explicitly unpacking the arguments object.
+Function parameters specify arbitrary [unpacks](unpack-patterns) for the function's arguments. Besides the examples given above, function syntax also allows explicitly unpacking the arguments object.
 
 The `arguments` magic identifier is not valid in Khepri and should not be used.
 
