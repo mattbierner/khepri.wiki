@@ -4,7 +4,6 @@
 * [Functions](functions)
 * [Unpacks](unpack-patterns)
 * [Symbols and Operators](Symbols-and-Operators)
-* [Compose, Pipeline, and Curry Operators](Compose,-Pipeline,-and-Curry-Operators)
 
 ### Elements
 * [Let Expression](let-expression)
