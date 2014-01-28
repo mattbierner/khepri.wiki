@@ -1,5 +1,15 @@
 # Operators and Symbols
 
+### `++` - Unary Plus
+`++ARG`
+
+Javascript's `+` operator. Converts an argument to a number. Right associative.
+
+### `--` - Unary Minus
+`--ARG`
+
+Javascript's `-` operator. Converts an argument to a negative number. Right associative.
+
 ### `@` - Curry Operator
 `TARGET @ ARG1`, `TARGET FT @ (ARG1, ARG2, ...)`
 
@@ -29,6 +39,10 @@ f@1@2@3;
 (((f @ 1) @ 2) 3)
 // or
 f@(1, 2, 3)
+
+// With application:
+var f, map;
+f map @ 3;     // f (map @ 3)
 ```
 
 Both the target function and the curried arguments are evaluated once when the curry expression is encountered, left to right. No type checks are performed so it is possible to curry non-functions, resulting in a runtime error.
