@@ -20,5 +20,6 @@ Precedence of operators from lowest to highest:
 17. `!`, `~`, `++`, `--` - right
 18. `f x` - function application - left
 19. `@` - left
-20. `new` - left 
-21. `x.z`, `x.(z)` - right 
+20. `new` - left
+21. `x.z`, `x.(z)` - right
+22. `? : :`, `let`, `\` - left
