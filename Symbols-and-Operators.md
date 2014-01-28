@@ -1,11 +1,15 @@
+# Operators and Symbols
+
+
+
 # Precedence
-Precedence of operators from lowest to highest:
+Operator Precedence from lowest to highest:
 
 1. `=` - nonassociative
 2. `delete` - nonassociative
 3. `,` - left
 4. `:` - left
-5. `let` - let body , `->` - function body - right  
+5. `let in` - let body, `\ ->` - function body - right  
 6. `? : :` - conditional expression - left
 7. `||` - left
 8. `&&` - left
