@@ -114,7 +114,7 @@ var f = \x -> x + 10,
 (0 |> g) ? 10 |> f : 5 |> f // (0 |> g) ? (10 |> f) : (5 |> f); // 15
 ```
 
-## `<|` Reverse Pipe Operator
+## `<|` - Reverse Pipe Operator
 The `<|` operator behaves the same as the pipe operator with its arguments flipped:
 
 ```
