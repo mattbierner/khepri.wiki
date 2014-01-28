@@ -1,6 +1,6 @@
 # Operators and Symbols
 
-### @ - Curry Operator
+### `@` - Curry Operator
 `TARGET @ ARG1`, `TARGET FT @ (ARG1, ARG2, ...)`
 
 Curry a function with a set of zero or more arguments. Returns a copy of the function. 
@@ -33,7 +33,7 @@ f@(1, 2, 3)
 
 Both the target function and the curried arguments are evaluated once when the curry expression is encountered, left to right. No type checks are performed so it is possible to curry non-functions, resulting in a runtime error.
 
-## \> and \>> - Forward Composition Operator
+## `\>` and `\>>` - Forward Composition Operator
 The `\>` and `\>>` operators composes two functions into a new function. Using the `\>` operator, the resulting function takes a single argument while the result of the `\>>` takes an arbitrary number of arguments.
 
 ```
@@ -57,7 +57,7 @@ var f = \x -> x + 10,
 (g \> f \> f)(4); // 22
 ```
 
-## <\ and <<\ - Reverse Composition Operator
+## `<\` and `<<\` - Reverse Composition Operator
 The `<\` and `<<\` operators behave the same as the corresponding regular
 composition operators with their arguments flipped:
 
@@ -80,7 +80,7 @@ var f = \x -> x + 10,
 (f \> g <\ f)(10); // ((f \> g) <\ f)(10); // g(f(f(10))) // 15
 ```
 
-## |> - Pipe Operator
+## `|>` - Pipe Operator
 The `|>` operator applies a function on the right to input on the left.
 
 ```
