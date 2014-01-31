@@ -1,6 +1,7 @@
 ## Language
 
 ### Core
+* [Literals](literals)
 * [Functions](functions)
 * [Unpacks](unpack-patterns)
 * [Symbols and Operators](Symbols-and-Operators)
