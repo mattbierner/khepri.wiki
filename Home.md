@@ -2,6 +2,7 @@
 
 ### Core
 * [Literals](literals)
+* [Comments and Whitespace](Comments-and-Whitespace)
 * [Functions](functions)
 * [Unpacks](unpack-patterns)
 * [Symbols and Operators](Symbols-and-Operators)
