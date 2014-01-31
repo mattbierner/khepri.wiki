@@ -30,7 +30,7 @@ null;
 ```
 
 ## Regular Expressions
-Regular expressions literals are supported but are delineated by back tick `\`` instead of `/`. Regular expressions may also include flags (the characters directly after a regular expression will always be lexed as flags of that regular expression)
+Regular expressions literals are supported but are delineated by back tick instead of `/`. Regular expressions may also include flags (the characters directly after a regular expression will always be lexed as flags of that regular expression)
 
 ```
 `^[ \t\r\n]*(ab+)$`;
