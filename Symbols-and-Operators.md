@@ -11,7 +11,7 @@ Javascript's `+` operator. Converts an argument to a number. Right associative.
 Javascript's `-` operator. Converts an argument to a negative number. Right associative.
 
 ### `@` - Curry Operator
-`TARGET @ ARG1`, `TARGET FT @ (ARG1, ARG2, ...)`
+`TARGET @ ARG1`, `TARGET @ (ARG1, ARG2, ...)`
 
 Curry a function with a set of zero or more arguments. Returns a copy of the function. 
 
