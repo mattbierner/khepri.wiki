@@ -91,7 +91,7 @@ console.log(1, 2, \(x y z) -> x, 3, 4);
 
 
 ## Fat Arrows this Unpacks
-Khepri remove the `this` expression (`this` is still a keyword) in favor of using explicit `this` bindings. The last element of an arguments pattern can optional be a `this` unpack of the form `= ID_PATTERN`. This unpacks the `this` value a function is called with using a pattern.
+Khepri remove the `this` expression (`this` is still a keyword) in favor of using explicit `this` bindings. The last element of an arguments pattern can optional be a `this` unpack of the form `= PATTERN`. This unpacks the `this` value a function is called with using a pattern.
 
 ```
 // Bind self to the `this` the function is called on.
@@ -106,3 +106,13 @@ Obj.prototype.getXGetter = \=self-> \() -> self.x;
     
 new Obj(3).getXGetter()(); 
 ```
+
+The self unpack be any identifier pattern, as pattern, array pattern, or object pattern.
+
+```
+var Vec2 = function\x y =self-> { self.x = x; self.y = y; };
+
+Vec2.prototype.scale = \s ={x y} -> new Vec2(s * x, s * x);
+```
+
+
