@@ -1,5 +1,4 @@
-# Operators and Symbols
-
+## Arithmetic Operations
 ### `++` - Unary Plus
 `++ARG`
 
@@ -9,6 +8,115 @@ Javascript's `+` operator. Converts an argument to a number. Right associative.
 `--ARG`
 
 Javascript's `-` operator. Converts an argument to a negative number. Right associative.
+
+### `+` - Addition / String Concat
+`a + b`
+
+Javascript's `+` operator. Adds two arguments. Left associative.
+
+### `-` - Subtraction
+`a - b`
+
+Javascript's `-` operator. Subtracts the rhs from the lhs. Left associative.
+
+### `*` - Multiplication
+`a * b`
+
+Javascript's `*` operator. Multiplies two arguments. Left associative.
+
+### `/` - Division
+`a + b`
+
+Javascript's `/` operator. Divides the LHS by the RHS. Left associative.
+
+### `%` - mod
+`a % b`
+
+Javascript's `%` operator. Calculates LHS mod RHS. Left associative.
+
+## Logical Operators
+
+### `!` - Logical Not
+`!a`
+
+Logical not. Right associative.
+
+### `||` - Logical Or
+`a || b`
+
+Logical or using short circuit  evaluation. Left associative.
+
+### `&&` - Logical And
+`a && b`
+
+Logical and using short circuit  evaluation. Left associative.
+
+### `? : :` - Ternary
+`? cond : suc : alt`
+
+Ternary operators with short circuit evaluation. Evaluate `cond` and if it is true, return result from `suc`, otherwise return result from `alt`. Right associative.
+
+## Relational Operators
+
+### `==` - Equality
+`a == b`
+
+Equality comparison with type conversion. Returns boolean. Left associative.
+
+### `===` - Strict Equality
+`a === b`
+
+Equality comparison that does not perform type conversion. Returns boolean. Left associative.
+
+### `!=` - Inequality
+`a != b`
+
+Inequality comparison with type conversion. Returns boolean. Left associative.
+
+### `!==` - Strict Inequality
+`a !== b`
+
+Inequality comparison that does not perform type conversion. Returns boolean. Left associative.
+
+### `<` - Less Than
+`a < b`
+
+Returns whether LHS is less than RHS. Left associative.
+
+### `<=` - Less Than or Equal To
+`a <= b`
+
+Returns whether LHS is less than or equal to  RHS. Left associative.
+
+### `>` - Greater Than
+`a > b`
+
+Returns whether LHS is greater than RHS. Left associative.
+
+### `>=` - Greater Than or Equal To
+`a >= b`
+
+Returns whether LHS is greater than or equal to  RHS. Left associative.
+
+## Bitwise Operators
+
+### `~` - Bitwise Not
+`~a`
+
+Right associative.
+
+### `|` - Bitwise Or
+`a | b`
+
+Left associative.
+
+### `&` - Bitwise And
+`a & b`
+
+Left associative.
+
+
+## Function Operators
 
 ### `@` - Curry Operator
 `TARGET @ ARG1`, `TARGET @ (ARG1, ARG2, ...)`
