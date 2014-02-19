@@ -98,6 +98,12 @@ Returns whether LHS is greater than RHS. Left associative.
 
 Returns whether LHS is greater than or equal to  RHS. Left associative.
 
+### `instanceof` - Instance of
+`a instanceof b`
+
+Returns whether LHS is an instance of the class on the RHS. Left associative.
+ 
+
 ## Bitwise Operators
 
 ### `~` - Bitwise Not
@@ -115,12 +121,44 @@ Left associative.
 
 Left associative.
 
+### `^` - Bitwise Xor
+`a ^ b`
 
+Left associative.
+
+### `>>` - Left Arithmetic Shift 
+`a >> b`
+
+Left associative.
+
+### `>>>` - Left Logical Shift 
+`a >>> b`
+
+Left associative.
+
+### `<<` - Right Shift 
+`a << b`
+
+Left associative.
+
+
+## Object Operators
+
+### `.`, `.(x)` - Member Access
+`o.x`, `o.(0)`, `o.(x + 1)`
+
+The member access operators get the value of a property on an object. There are two versions, `o.x` to directly get the value of property `'x'` from object `o` and `o.(x)` which evaluates `x`, converts this to a string, and gets the value of the property for this string on `o`.
+
+Member Access is left associative and both regular and computed members have the same precedence.
+
+```
+x.y.z; // (x.y).z
+
+w.x.(0).z; // ( (w.x).(0) ).z
+```
 ## Function Operators
 
-### ` ` - Function Application
-`f x`
-
+### `f x` - Function Application
 Call function `f` with argument `x`. This is equivalent to `f(x)`.
 
 Application is left associative and will always call `f` with a single argument.
@@ -153,7 +191,6 @@ Function calls have the same precedence as member access expressions.
 ```
 f.g.x(3).y // ( (f.g.x)(3) ).y
 ```
-
 
 ### `@` - Curry Operator
 `TARGET @ ARG1`, `TARGET @ (ARG1, ARG2, ...)`
