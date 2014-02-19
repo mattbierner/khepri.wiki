@@ -112,7 +112,7 @@ The self unpack be any identifier pattern, as pattern, array pattern, or object 
 ```
 var Vec2 = function\x y =self-> { self.x = x; self.y = y; };
 
-Vec2.prototype.scale = \s ={x y} -> new Vec2(s * x, s * x);
+Vec2.prototype.scale = \s ={x y}-> new Vec2(s * x, s * x);
 ```
 
 
