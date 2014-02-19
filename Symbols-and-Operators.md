@@ -118,6 +118,43 @@ Left associative.
 
 ## Function Operators
 
+### ` ` - Function Application
+`f x`
+
+Call function `f` with argument `x`. This is equivalent to `f(x)`.
+
+Application is left associative and will always call `f` with a single argument.
+
+```
+f 1 2 3; // f(1)(2)(3)
+```
+
+Application has lower precedence that curry, function calls, and member accesses. 
+
+```
+f x.y(z) e.f
+f(x.y(z))(e.f);
+```
+
+Reverse pipe can be used to force order of evaluation
+
+```
+f <| g y;
+f(g(y));
+```
+
+### `f(...)` - Function Call
+`f()`, `f(x)`, `f(x, y, ...)`
+
+Call function `f` with zero or more arguments provided in a comma separated argument list. Left associative.
+
+Function calls have the same precedence as member access expressions.
+
+```
+f.g.x(3).y // ( (f.g.x)(3) ).y
+```
+
+
 ### `@` - Curry Operator
 `TARGET @ ARG1`, `TARGET @ (ARG1, ARG2, ...)`
 
