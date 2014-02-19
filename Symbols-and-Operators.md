@@ -254,12 +254,14 @@ var f = \x -> x + 10,
 ```
 
 ## `<\` and `<<\` - Reverse Composition Operator
+
 The `<\` and `<<\` operators behave the same as the corresponding regular
 composition operators with their arguments flipped:
 
+```
 var (<\) = \f, g -> \x -> f(g(x));
-
-var (<\) = \g, g -> \args(...) -> f(g.apply(null, args));
+var (<<\) = \g, g -> \args(...) -> f(g.apply(null, args));
+```
 
 The reverse compose operators are right associative and have the same precedence as the forward compose operators:
 
