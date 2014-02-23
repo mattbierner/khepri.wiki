@@ -24,7 +24,11 @@ let a = 3 in let b = 5 in a + b;
 // Using an existing binding.
 let a = 3, b = a + 10 in a + b;
 let a = 3 in let b = a + 10 in a + b;
+
+// Rebinding a value using existing value
+let a = 3, a = a + 5 in x; // 8
 ```
+
 
 ### Capture
 Let expressions capture as much as possible to their right. 
@@ -63,18 +67,27 @@ let a = 3 in a * a; // 9
 
 Bound values will only be evaluated once no matter how many times they are used. Evaluation is in order, left to right.
 
-### Binding Anonymous Function 
-Anonymous functions bound in let expressions can access themselves by bound name in the function body:
+### Recursive Bindings
+Recursive bindings allow a binding to access itself in its value. This is only useful when the value is a function. Recursive bindings use the `:=` operator in place of '='.
 
 ```
-let fib = \x -> (x < 2 ? x : fib(n - 1) + fib(n - 2)) in
+// Normal binding. This is an error since `fib` in undefined in the function body.
+let
+    fib = \x -> ?x < 2 :x :(fib(n - 1) + fib(n - 2))
+in
+    fib(10);
+
+// Using a recursive binding fixes this
+let
+    fib := \x -> ?x < 2 :x :(fib(n - 1) + fib(n - 2))
+in
     fib(10);
 ```
 
-Named functions can also access themselves by function name. The
+Named functions can always access themselves by function name. The
 scope of the function name is limited to the evaluation of the bound value.
 
 ```
-let fib = function impl \x -> (x < 2 ? x : impl(x - 1) + impl(x - 2)) in
+let fib = function impl \x -> ?x < 2 :x :(impl(x - 1) + impl(x - 2)) in
     fib(10);
 ```
