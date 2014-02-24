@@ -1,15 +1,35 @@
 Ideas and thoughts on future features.
 
-# Eliminating semicolons
-Automatic semicolon insertion is bad, but explicitly using semicolons is also not great. Ideally, semicolons can be eliminated while retaining Khepri's use of whitespace. New syntax for statements with optional values, like return, would be required;
+# Do Expression
 
-# Eliminating commas
-This would hard as the ECMASscript grammar is ambiguous without them. Just as an exampleL
+```
+do (parse)
+   x <- string(‘abc’),
+   y <- string(‘xyz’)
+in
+   yield x + y;
 
-    var f = \x y -> x[0] + y[0];
-    f([1 2 3] [1]); // what is meant here? Call f with one argument, 2, or call it with two array arguments?
+parse.bind(string(‘abc’), function(x) {
+	return parse.bind(string(‘xyz’), function(y) {
+              return parse.just(x + y);
+        });
+});
+```
 
-Similar problems exist with numbers, expressions, and objects. Eliminating them just from parameter lists would be easy but make the language more inconsistent. Overall, the benefit is not clear as commas do make intent clear can also make code easier to read.
+```
+do
+   x <- string(‘abc’),
+   y <- string(‘xyz’)
+in
+   x + y;
+
+
+string(‘abc’).bind(function(x) {
+	return string(‘xyz’).bind(function(y) {
+              return x + y; // assumed to be something valid
+        });
+});
+```
 
 # Match expression
 Add expression to test a value against a set of patterns. More powerful than switch case and it can be used as an expression. A poor current alternative is using object literal:
