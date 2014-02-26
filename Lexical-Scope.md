@@ -68,8 +68,7 @@ a = 10; // ok;
 static g;
 g = 323; // Error, g is immutable
     
-var f = \x -> { var x = 3; return x + 1; }; // error, x is immutable in scope
-var f = \x -> { { var x = 3; return x + 1; } }; // ok, new scope 
+var f = \x -> { x = 3; return x + 1; }; // error, x is immutable
 ```
 
 ## Globals
