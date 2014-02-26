@@ -3,7 +3,7 @@
 ### Core
 * [Literals](literals)
 * [Comments and Whitespace](Comments-and-Whitespace)
-* [Lexical Scope][lexical-scope]
+* [Lexical Scope](lexical-scope)
 * [Functions](functions)
 * [Unpacks](unpack-patterns)
 * [Symbols and Operators](Symbols-and-Operators)
