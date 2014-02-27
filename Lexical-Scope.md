@@ -58,8 +58,7 @@ Similarly, duplicate parameter names are disallowed:
 ```
  
 ### Binding Mutability
-Only variables declared in a variable declaration have mutable bindings, meaning they can
-be reassigned. Those from static declarations, catch clauses, function parameters, and let expressions are immutable cannot be reassigned.
+Only variables declared in a [variable declaration](variable-declarations) with `=` and package exports have mutable bindings, meaning they can be reassigned. Those from static declarations, catch clauses, function parameters, and let expressions are immutable cannot be reassigned.
 
 ```
 var a = 4;
