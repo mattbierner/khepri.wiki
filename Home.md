@@ -17,6 +17,7 @@
 
 ### Other
 * [Other Differences From ECMAScript](Other-Differences-From-ECMAScript)
+* [Operator To Function](Operator-To-Function)
 
 ## Tools
 
