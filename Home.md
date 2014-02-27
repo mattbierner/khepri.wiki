@@ -13,6 +13,7 @@
 * [Let Expression](let-expression)
 * [With Statement](with-statement)
 * [Packages](packages)
+* [Variable Declarations](variable-declarations)
 
 ### Other
 * [Other Differences From ECMAScript](Other-Differences-From-ECMAScript)
