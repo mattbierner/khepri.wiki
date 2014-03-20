@@ -22,7 +22,9 @@ add10(2); // 12
 Currying always curries the first arguments of the operator.
 
 ## Operators
-The following operators can be converted. Note that logical operator do not use short-circuit evaluation once they are converted to functions.
+The following operators can be converted.
+
+Note that logical operator, like regular functions, do not use short-circuit evaluation once they are converted to functions.
 
 ### Unary
 * `typeof`
