@@ -12,7 +12,7 @@ This allows operators to be passed directly to functions:
 ```
 
 ## Currying
-The operator can optionally be curried as by including curried arguments in the parentheses.
+As shorthand for curing an operator, you can including curried arguments in the parentheses.
 
 ```
 var add10 = (+, 10);
