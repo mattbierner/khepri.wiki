@@ -20,5 +20,7 @@
 * [Operator To Function](Operator-To-Function)
 
 ## Tools
+* [Git pre-commit hook](https://gist.github.com/mattbierner/8529020) to auto compile changed Khepri files before commit.
+
 
 ## Development
