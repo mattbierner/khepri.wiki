@@ -1,4 +1,4 @@
-Many operators can be converted to functions by wrapping them in parentheses:
+Most Khepri operators can be converted to functions by wrapping them in parentheses:
 
 ```
 var add = (+);
