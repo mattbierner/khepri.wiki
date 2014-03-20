@@ -14,10 +14,10 @@
 * [With Statement](with-statement)
 * [Packages](packages)
 * [Variable Declarations](variable-declarations)
+* [Operator To Function](Operator-To-Function)
 
 ### Other
 * [Other Differences From ECMAScript](Other-Differences-From-ECMAScript)
-* [Operator To Function](Operator-To-Function)
 
 ## Tools
 * [Git pre-commit hook](https://gist.github.com/mattbierner/8529020) to auto compile changed Khepri files before commit.
