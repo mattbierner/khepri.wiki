@@ -53,7 +53,12 @@ The following operators can be converted. Note that logical operator do not use 
 * `&&`
 * `||`
 * `|>`
+* `<|`
 * `\>`
+* `\>>`
+* `<\`
+* `<<\`
+* `.` - Computed member
 
 ### Ternary
 * `?`
