@@ -240,8 +240,7 @@ var (\>>) = \a, b -> \args(...) -> b(a.apply(null, args));
 
 The compose function is like F#'s `>>` operator but the reverse of Haskell's `.`.
 
-The composition operators are left associative and have the lowest lower precedence. Both `\>` and `\>>` have the same precedence, and also have the same precedence as the reverse composition operators.
-They have higher precedence than the pipe operator.
+The composition operators are right associative and have the lowest precedence than everything except the binary logical operators. Both `\>` and `\>>` have the same precedence, and also have the same precedence as the reverse composition operators. They have higher precedence than the pipe operator.
 
 ```
 var f = \x -> x + 10,
@@ -263,7 +262,7 @@ var (<\) = \f, g -> \x -> f(g(x));
 var (<<\) = \g, g -> \args(...) -> f(g.apply(null, args));
 ```
 
-The reverse compose operators are right associative and have the same precedence as the forward compose operators:
+The reverse compose operators are left associative and have the same precedence as the forward compose operators:
 
 ```
 var f = \x -> x + 10,
@@ -358,7 +357,7 @@ Operator precedence from lowest to highest:
 7. `||` - left
 8. `&&` - left
 9. `|>` - left, `<|` - right
-10. `\>`, `\>>` - left, `<\`, `<<\` - right
+10. `\>`, `\>>` - right, `<\`, `<<\` - left
 11. `|` - left
 12. `^` - left 
 13. `&` - left
