@@ -207,7 +207,7 @@ add10 "abc";    //"10abc";
 
 // Currying multiple args
 var add10And3 = add @ (10, 3);
-add10And13();  //3
+add10And13();  // 13
 ```
 
 The `this` binding of a function cannot be changed using the curry operator. Use `Function.prototype.bind` for this.
