@@ -21,6 +21,26 @@ add10(2); // 12
 
 Currying always curries the first arguments of the operator.
 
+## Flipped Binary Operators
+You can flip a binary operator's arguments by prefixing the operator with `_`. This can be used with currying to curry the second argument of a binary operator.
+
+```
+var div10 = (_ /, 10);
+
+div10 60; // 6
+```
+
+For all ops except the keyword operators `new` and `instanceof`, the space between `_` and the operator is optional.
+
+```
+(_/, 10); // no space needed
+
+(_ new, 10); // Without space this becomes` (_new, 10)` where `_new` is an identifier.
+```
+
+This syntax only applies to binary operators.
+
+
 ## Operators
 The following operators can be converted.
 
@@ -61,6 +81,8 @@ Note that logical operator, like regular functions, do not use short-circuit eva
 * `<\`
 * `<<\`
 * `.` - Computed member
+* `@` - Binary curry only. `A @ B`
+* `new` - Binary version only. `new A B`;
 
 ### Ternary
 * `?`
