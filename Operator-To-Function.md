@@ -21,6 +21,24 @@ add10(2); // 12
 
 Currying always curries the first arguments of the operator.
 
+### Application with Curried ops
+Application and curried operators work fine, but have a syntax that may be confusing coming from Javascript.
+
+```
+var f = \x -> x;
+
+// These are the same
+f (+);
+f ( (+) );
+
+// The curried operator is always passed as the argument
+f (+, 1);
+f ( (+, 1) );
+
+// You can change this behavior be wrapping the argument list in parens
+f ((+), 1);
+```
+
 ## Flipped Binary Operators
 You can flip a binary operator's arguments by prefixing the operator with `_`. This can be used with currying to curry the second argument of a binary operator.
 
