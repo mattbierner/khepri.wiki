@@ -40,7 +40,7 @@ f ((+), 1);
 ```
 
 ## Flipped Binary Operators
-You can flip a binary operator's arguments by prefixing the operator with `_`. Used with currying, this allows the second argument of a binary operator to be curried.
+You can flip a binary operator's arguments by prefixing the operator with `_`. Used with currying, this allows the second argument of a binary operator to be curried. (Think of `_` as the placeholder where the function input will go)
 
 ```
 var div10 = (_ /, 10);
