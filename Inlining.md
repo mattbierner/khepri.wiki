@@ -95,7 +95,7 @@ with
 in {
     x @1;
     x @ 1 @ 2;
-    x @ 1 @ 2 @ 3;
+    x @ 1 @ 2 @ 3 @ alert 'this is not evaluated';
 }
 
 
