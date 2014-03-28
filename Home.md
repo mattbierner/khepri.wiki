@@ -20,8 +20,12 @@
 * [Other Differences From ECMAScript](Other-Differences-From-ECMAScript)
 
 ## Tools
-* [Compiler](compiler)
+
+### Compiler
+* [Compiler command line tool](compiler)
 * [Inlining](inlining)
+
+### Other Tooling
 * [Git pre-commit hook](https://gist.github.com/mattbierner/8529020) to auto compile changed Khepri files before commit.
 * Node `package.json` [build scripts example](https://github.com/mattbierner/akh/blob/master/package.json)
 
