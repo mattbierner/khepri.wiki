@@ -22,30 +22,28 @@ Only lambda functions may be inlined. A lambda functions has the following prope
 
 
 ## Rules for Inlining a Function Call
-A function call (including those that use pipe), may be inline expanded to the function body when the following conditions are met:
+A function call (including those that use pipe), may be expanded inline to the function body when the following conditions are met:
 
-* The callee is a lambda function or a constant binding to a lambda function.
+* The callee is a lambda function or a constant binding to a lambda function. Callees that are let expression with lambda function bodies may also be inlined.
 
 ```
+// Since this is a lambda we can inline here.
 (\x -> x * x) 2;
-// Since this is a lambda
 
+var sqr =: \x -> x * x;
+
+// And here too since sqr is an immutable binding to a lambda.
+sqr 2;
 ```
 
 ### Arguments Object
-Functions that use the arguments object can be inlined, but the arguments object will be a Javascript array of values. Code should only use number index member lookups on the arguments object, and should not depend on arguments object replacement behavior.
+Calls to functions that use the arguments object can be inlined, but the arguments object will be a Javascript array of values. Code should only use number index member lookups on the arguments object, and should nerve depend on arguments object replacement behavior.
 
 ```
 // This function can be inlined and will behave correctly
 var args =: \args(...) -> args;
 
 var a =: args(1, 2, 3);
-[].prototype.forEach.call(a, console.log);
-
-
-// Resulting code
-var args =: \args(...) -> args;
-var a =: [1, 2, 3];
 [].prototype.forEach.call(a, console.log);
 ```
 
@@ -57,7 +55,7 @@ a.forEach(console.log);
 ```
 
 ### Evaluation
-When a function is inlined, the arguments to the inlined function will be evaluated at most once, left to right. 
+When a function is inlined, the arguments to the inlined function will be evaluated at most once, left to right, before the body of the function is evaluated. 
 
 ```
 var dup := \x -> [x, x];
@@ -73,39 +71,48 @@ dup Math.random();
 let __t = Math.random() in [__t, __t];
 ```
 
+During inlining, the compiler may also choose to discard unused arguments.
 
-### Currying restrictions
-Additionally, inlining of a curry operator add the restriction that the target function cannot use the arguments unpack.
+```
+var second := \_ y -> y;
+
+// Since the first arg is unused, `alert 'first'` is never evaluated
+second (alert 'first', alert 'second');
+```
+
+If the arguments object had been used, then `alert 'first'` would have also been evaluated. Code that depends on all arguments being evaluated should either use a block body or use an arguments unpack in the parameters list. 
 
 
-## Evaluation rules
+## Currying restrictions
+Khepri can also inline certain curry expressions. Most of the same restrictions as inlining a call are enforced.
+
+* The target of the curry expression must be either a lambda function, another curry expression, or a binding to a lambda.
+* Additionally, the target of the curry must not use the argument unpack.
+
+```
+with
+    x = \a b c ->[a, b, c]
+in {
+    x @1;
+    x @ 1 @ 2;
+    x @ 1 @ 2 @ 3;
+}
+
+
+// Output
+var x = (function(a, b, c) {
+    return [a, b, c];
+});
+(function(b, c) {
+    return [1, b, c];
+});
+(function(c) {
+    return [1, 2, c];
+});
+(function() {
+    return [1, 2, 3];
+});
+```
 
 ### Evaluation
-When a function is inlined, the arguments to the inlined function will be evaluated at most once, left to right. 
-
-```
-var dup := \x -> [x, x];
-
-// Simple case
-dup 3; // [3, 3]
-
-
-// But when an argument may have side effects
-dup Math.random();
-
-// This expands to:
-let __t = Math.random() in [__t, __t];
-```
-
-
-Inlined functions are free to discard arguments. Discarded arguments are never evaluated.
-
-```
-var sink := \_ snd -> snd;
-static alert;
-
-// This will only show "second" once and never show "first"
-sink (alert "first", alert "second");
-```
-
-
+Curry inlining uses the same evaluation rules as call inlining.
