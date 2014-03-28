@@ -37,7 +37,7 @@ sqr 2;
 ```
 
 ### Arguments Object
-Calls to functions that use the arguments object can be inlined, but the arguments object will be a Javascript array of values. Code should only use number index member lookups on the arguments object, and should nerve depend on arguments object replacement behavior.
+Calls to functions that use the arguments object can be inlined, but the arguments object will be a Javascript array of values. Code should only use number index member lookups on the arguments object, and should never depend on arguments object replacement behavior.
 
 ```
 // This function can be inlined and will behave correctly
