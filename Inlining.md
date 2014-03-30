@@ -14,7 +14,7 @@ var sqr = \x -> x * x;
 sqr 2; // here we can inline because we know what `sqr` is
 
 // But not here since the binding of `sqr` could change.
-var cube :\x -> sqr(x) * x;
+var cube := \x -> sqr(x) * x;
 ```
 
 ### Lambda Functions
