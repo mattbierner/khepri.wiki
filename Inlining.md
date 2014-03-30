@@ -2,14 +2,19 @@
 Khepri may attempt to inline function calls and function currying. Khepri inlining is rather conservative, and this page describes the rules used for inlining. 
 
 ### Immutable Declarations and Binding 
-Only values bound in simple, immutable bindings may be inlined. Mutable values, such as regular variables declarations, may not be inlined (Future versions of Khepri may be better at automatically detecting mutable bindings that are never changed).
+Only values bound in simple, immutable bindings may be inlined. Mutable values, such as regular variables declarations, may not be inlined unless they are used in the same scope of declaration (Future versions of Khepri may be better at automatically detecting mutable bindings that are never changed).
 
 ```
-// This can be inlined
+// This can always be inlined
 var sqr =: \x -> x * x;
+```
 
-// This cannot be since the binding of `sqr` could change.
+```
 var sqr = \x -> x * x;
+sqr 2; // here we can inline because we know what `sqr` is
+
+// But not here since the binding of `sqr` could change.
+var cube :\x -> sqr(x) * x;
 ```
 
 ### Lambda Functions
