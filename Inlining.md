@@ -17,8 +17,6 @@ Only lambda functions may be inlined. A lambda functions has the following prope
 
 * Expression body. Functions with block bodies cannot be inlined.
 * Does not use a fat arrow unpack.
-* Does not reference itself (May be relaxed in the future).
-
 
 
 ## Rules for Inlining a Function Call
@@ -82,6 +80,21 @@ second (alert 'first', alert 'second');
 
 If the arguments object had been used, then `alert 'first'` would have also been evaluated. Code that depends on all arguments being evaluated should either use a block body or use an arguments unpack in the parameters list. 
 
+### Recursion
+Recursive functions can be inlined up a set depth (currently set to 4)
+
+```
+var mod10 := \x -> ? x < 10 : x : mod10 (x -10);
+
+
+mod10 14;
+// Outputs
+4;
+
+mod10 114
+// Outputs
+mod10(74);
+```
 
 ## Currying restrictions
 Khepri can also inline certain curry expressions. Most of the same restrictions as inlining a call are enforced.
