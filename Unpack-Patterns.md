@@ -19,13 +19,6 @@ Regular ECMAScript identifier name, binds an identifier to a value.
 (\a, b, c -> [a, b, c])(1, 2); // [1,2,undefined]
 ```
 
-## Ellipsis Pattern
-Currently used only for annotation to represent a variable number of arguments. It should only be used as the last pattern in a parameter list as future use of Ellipsis may change but will not effect this use.
-
-```
-var l = \args(...) -> args;
-```
-
 ## Array Pattern
 Unpacks a value by index using a set of grouped unpacks. Each sub unpack in an array pattern unpacks the target's value at the index where sub unpack appears.
 
