@@ -216,7 +216,7 @@ Curry is left associative and has higher precedence then application
 
 ```
 var f;
-f@1@2@3;
+f @ 1 @ 2 @ 3;
 // is the same as
 (((f @ 1) @ 2) @ 3)
 // or
