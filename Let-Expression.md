@@ -1,4 +1,4 @@
-The let expressions binds variables in a expression. They can be used wherever an expression can appear.
+The let expression binds variables in an expression, and can be used wherever an expression may appear.
 
 ```
 2 + let a = 3 in a * 10; // 32
