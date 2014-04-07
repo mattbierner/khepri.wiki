@@ -60,7 +60,7 @@ This syntax only applies to binary operators.
 
 
 ## Operators
-The following operators can be converted.
+The following operators can be converted to functions.
 
 Note that logical operator, like regular functions, do not use short-circuit evaluation once they are converted to functions.
 
