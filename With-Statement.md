@@ -11,8 +11,7 @@ with x = 10, y = 5 in {
 Unlike the `let` statement, `with` statements can contain any flow control statements like `return`, `throw`, `break`, and `continue`. The body of a with statement must be a block statement. 
 
 ### Scope and Bindings
-With statements bindings may use any [unpack](unpack-patterns) use the same rules as [let expressions](let-expression). All bindings are immutable and only valid inside of the body.
-
+With statements bindings may use any [unpack](unpack-patterns), following the same rules as [let expressions](let-expression). All bindings are immutable and only valid inside of the body.
 
 ## Import Pattern
 With statements bindings also allow a special syntax for importing a [package](packages)
