@@ -1,4 +1,4 @@
-Khepri modifies the ECMASscript `with` statement to behave like a statement level [let expression](let-expression).
+Khepri modifies the ECMASscript `with` statement to be a statement level [let expression](let-expression).
 
 ```
 with x = 10, y = 5 in { 
