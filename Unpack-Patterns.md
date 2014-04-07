@@ -5,7 +5,7 @@ Khepri introduces syntax to unpack values while binding identifiers. Unpacks all
 * All unpacks produce zero or more immutable bindings.
 * Unpack patterns effect the behavior of the generated code and have nothing to do with pattern matching. All effects happen at runtime.
 * Unpacks take the immediate value of their target.
-** For functions, parameter unpacks always take place before the body of the function is evaluated.
+* For functions, parameter unpacks always take place before the body of the function is evaluated.
 * Groups of unpacks are evaluated left to right.
 
 
