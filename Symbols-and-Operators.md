@@ -337,9 +337,7 @@ The reverse pipe is right associative and has equal precedence as the regular pi
 var f = \x -> x + 10,
     g = \x -> x / 2;
 
-g |> 10; // 5
-
-f |> g |> 10; // g |> (g |> 10); // f(g(10)); // 15
+g <| 10; // 5
 
 f <| 10 |> g; // g(f(10)); // 10
 ```
