@@ -4,8 +4,7 @@ The let expression binds variables in an expression, and can be used wherever an
 2 + let a = 3 in a * 10; // 32
 ```
 
-Let expressions have higher precedence than conditional expressions and are 
-right associative:
+The body of the let expression captures as much as possible to its right, and let expressions are right associative:
 
 ```
 let a = 3 in let b = 4 in a + b;
