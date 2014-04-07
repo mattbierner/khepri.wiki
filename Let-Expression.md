@@ -25,7 +25,7 @@ let a = 3, b = a + 10 in a + b;
 let a = 3 in let b = a + 10 in a + b;
 
 // Rebinding a value using existing value
-let a = 3, a = a + 5 in x; // 8
+let a = 3, a = a + 5 in a; // 8
 ```
 
 
