@@ -98,3 +98,40 @@ var dup = \{x#{y}} -> y;
 var dup = \{'x': {y}} -> y;
 ```
 
+## Ellipsis Pattern
+The ellipsis pattern may be used in array patterns and argument lists to unpack zero or more elements to an array.
+
+```
+var rest := \[x ...xs] -> xs;
+
+rest [1, 2, 3]; // [2, 3];
+
+rest [1, 2, 3, 4, 5]; // [2, 3, 4, 5];
+```
+
+The result of the ellipsis may collapse to contain zero elements:
+
+```
+rest [1]; // [];
+rest []; // [];
+```
+
+Only one ellipsis pattern may appear per array pattern or argument list, but an arbitrary number of regular unpacks may be used both before and after an ellipsis pattern.
+
+```
+var mid := \[_ ...mid _] -> mid;
+
+mid [1, 2, 3, 4, 5]; // [2, 3, 4]
+```
+
+Elements after the ellipsis pattern are taken relative to the end the element set. When the ellipsis pattern collapses to contain zero elements, the behavior is as if the ellipsis were omitted.
+
+```
+var first_and_last_two := \[x ...mid sl l] -> [x, sl, l];
+
+first_and_last_two [1, 2, 3, 4, 5];  // [1, 4, 5];
+
+// Collapsing ellipsis to zero, the unpack become `[x sl l]`
+first_and_last_two [1, 2, 3];  // [1, 2, 3];
+first_and_last_two [1, 2];  // [1, 2, undefined];
+```
