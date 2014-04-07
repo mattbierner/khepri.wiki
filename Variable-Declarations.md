@@ -1,7 +1,7 @@
 Khepri uses the same syntax as Javascript for variable declarations with a few important additions.
 
 ## Mutability
-Variables declared without an initialize or using the `=` for the initializer are mutable.
+Variables declared without an initializer, or using the `=` for the initializer, are mutable.
 
 ```
 var a = 10, b;
