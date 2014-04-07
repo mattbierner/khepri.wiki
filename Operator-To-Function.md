@@ -99,8 +99,8 @@ Note that logical operators, like regular functions, do not use short-circuit ev
 * `<\`
 * `<<\`
 * `.` - Computed member
-* `@` - Binary curry only. `A @ B`
-* `new` - Binary version only. `new A B`;
+* `@` - Binary curry only. `a @ b`
+* `new` - Binary version only. `new a b`;
 
 ### Ternary
 * `?`
