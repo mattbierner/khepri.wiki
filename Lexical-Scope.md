@@ -75,7 +75,7 @@ You can declare a global using a `static` variable declarations. Builtin globals
 
 ```
 static define; // declare that a global called 'define' exists
-define([], function() {
+define([], \() -> {
     var props = {'x': {'value': 3}};
     return Object.keys({}, props); // 'Object' builtin ok even without explicit static.
 });
