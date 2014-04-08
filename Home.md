@@ -4,12 +4,12 @@
 * [Literals](literals)
 * [Comments and Whitespace](Comments-and-Whitespace)
 * [Lexical Scope](lexical-scope)
-* [Functions](functions)
 * [Unpacks](unpack-patterns)
 * [Symbols and Operators](Symbols-and-Operators)
 
 
 ### Elements
+* [Functions](functions)
 * [Let Expression](let-expression)
 * [With Statement](with-statement)
 * [Packages](packages)
