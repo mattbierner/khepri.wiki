@@ -13,15 +13,18 @@
   * [Pipe](Symbols-and-Operators#---pipe-operator)
 
 ### Elements
-* [Functions](functions)
+* [Functions](functions) - Lambda syntax
   * [Named functions](functions#named-functions)
   * [Arguments unpack](functions#arguments-pattern)
   * [Self unpack/Fat Arrow](functions#fat-arrows-this-unpacks)
-* [Let Expression](let-expression)
-* [With Statement](with-statement)
+* [Let Expression](let-expression) - Binds values in an expression
+  * [Unpacks](let-expression#unpacks)
+  * [Reclusive bindings](let-expression#recursive-bindings)
+* [With Statement](with-statement) - Binds values in a statement
+  * [Package imports](with-statement#import-pattern)
 * [Packages](packages)
 * [Variable Declarations](variable-declarations)
-* [Operator To Function](Operator-To-Function)
+* [Operator To Function](Operator-To-Function) - Converting built in operators to functions
 
 ### Other
 * [Other Differences From ECMAScript](Other-Differences-From-ECMAScript)
