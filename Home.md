@@ -8,7 +8,9 @@
   * [Object and array unpacks](unpack-patterns#array-pattern)
   * [Slice unpacks](unpack-patterns#slice-unpack)
 * [Symbols and Operators](Symbols-and-Operators)
-
+  * [Currying](Symbols-and-Operators#---curry-operator)
+  * [Compose](Symbols-and-Operators#-and----forward-composition-operator)
+  * [Pipe](Symbols-and-Operators#---pipe-operator)
 
 ### Elements
 * [Functions](functions)
