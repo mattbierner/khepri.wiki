@@ -14,6 +14,7 @@
 
 ### Elements
 * [Functions](functions)
+  * [Named functions](functions#named-functions)
   * [Arguments unpack](functions#arguments-pattern)
   * [Self unpack/Fat Arrow](functions#fat-arrows-this-unpacks)
 * [Let Expression](let-expression)
