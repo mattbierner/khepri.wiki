@@ -130,7 +130,7 @@ Wrap the entire function in parenthesis:
 (\x -> ...) \> g
 ```
 
-End the lambda function body with `§`:
+Or end the lambda function body with `§`:
 
 ```
 \x -> ... § \> g
