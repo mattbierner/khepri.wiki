@@ -5,7 +5,7 @@
 * [Comments and Whitespace](Comments-and-Whitespace)
 * [Lexical Scope](lexical-scope)
 * [Unpacks](unpack-patterns)
--- [Slice unpacks](unpack-patterns#slice-unpacks)
+  * [Slice unpacks](unpack-patterns#slice-unpacks)
 * [Symbols and Operators](Symbols-and-Operators)
 
 
