@@ -91,7 +91,7 @@ var dup = \{x#{y}} -> y;
 var dup = \{'x': {y}} -> y;
 ```
 
-## Ellipsis Pattern
+## Slice Unpack
 The ellipsis pattern may be used in array patterns and argument lists to unpack zero or more elements to an array.
 
 ```
