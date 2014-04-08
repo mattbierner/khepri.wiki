@@ -115,4 +115,32 @@ var Vec2 = function\x y =self-> { self.x = x; self.y = y; };
 Vec2.prototype.scale = \s ={x y}-> new Vec2(s * x, s * x);
 ```
 
+### Limiting capture
+Lambda function bodies capture as much as possible. There are two ways to limit this behavior.
+
+Wrap the entire function in parenthesis:
+
+```
+// One use case is composing with a lambda instead of composing with its body.
+// This is really
+\x -> ... \> g
+\x -> (... \> g);
+
+// Using parenthesis:
+(\x -> ...) \> g
+```
+
+End the lambda function body with `§`:
+
+```
+\x -> ... § \> g
+(\x -> ...) \> g
+
+// Useful for chaining on an object
+SomeObject
+    .chain \ x -> ... §
+    .chain \ y -> ... §
+    .chain \ z -> ... ;
+```
+
 
