@@ -3,7 +3,7 @@ Khepri modifies the ECMASscript `with` statement to be a statement level [let ex
 ```
 with x = 10, y = 5 in { 
     if (x > y)
-        reutrn x;
+        return x;
     return y;
 }
 ```
