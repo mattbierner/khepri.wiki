@@ -4,6 +4,8 @@
 * [Literals](literals)
 * [Comments and Whitespace](Comments-and-Whitespace)
 * [Lexical Scope](lexical-scope)
+  * [Globals](lexical-scope#globals)
+  * [Mutable and Immutable bindings](lexical-scope#binding-mutability) 
 * [Unpacks](unpack-patterns)
   * [Object and array unpacks](unpack-patterns#array-pattern)
   * [Slice unpacks](unpack-patterns#slice-unpack)
