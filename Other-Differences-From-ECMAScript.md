@@ -47,7 +47,7 @@ Function declarations are not necessary. Use [function expressions](functions).
 The `get` and `set` syntax in object literals is not supported. Use `Object.defineProperty`.
 
 ### Sequence Expressions
-Comma separated sequences of expressions are not allowed. An expressions must be 
+Comma separated sequences of expressions are not allowed. An expression must be 
 a single expression. The syntax is reused for curry expressions.
 
 ### ECMAScript style With Statement
