@@ -3,7 +3,7 @@ Khepri's function syntax is less verbose and more expressive than the standard E
 Khepri does not support function declarations, all functions are expressions.
 
 ## Function Syntax
-Basic functions start with `\` followed by a list of zero or more [unpacks](unpack-patterns). `->` separates the argument list from the function. There are many different forms for each part of a function that can all be used together. 
+A basic function is declared with a `\` followed by a list of zero or more [unpacks](unpack-patterns). `->` separates the argument list from the function body, which may be either an expression or a block statement. 
  
 ```
 // single argument lambda function
@@ -17,7 +17,7 @@ Basic functions start with `\` followed by a list of zero or more [unpacks](unpa
 \ -> 3;
 ```
 
-The body of a function can also be a block of statements with a return value.
+The body of a function can be a block of statement that returns a value.
 
 ```
 \x y -> {
@@ -68,7 +68,7 @@ SomeObject
 ```
 
 ### Named Functions
-A function can be named by prefixing the declaration with the `function` keyword followed by an optional identifier name.
+A function can be named by prefixing the declaration with the `function` keyword, followed by an optional identifier name.
 
 ```
 // Named function expressions
@@ -84,7 +84,7 @@ var f = function \x -> ?x < 10 : f(x + 1) : x;
 Like ECMAScript functions, the function name is only in scope inside the body of the function:
 
 ```
-function f \x -> ?x < 10 : f(x + 1) : x;
+var z = function f \x -> ?x < 10 : f(x + 1) : x;
 f(); // error, f not in scope
 ```
 
