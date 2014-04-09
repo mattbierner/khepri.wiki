@@ -17,8 +17,9 @@
 ### Elements
 * [Functions](functions) - Lambda syntax
   * [Named functions](functions#named-functions)
-  * [Arguments unpack](functions#arguments-pattern)
-  * [Self unpack/Fat Arrow](functions#fat-arrows-this-unpacks)
+  * [Arguments unpack](functions#arguments-pattern) - Unpacking the arguments object
+  * [Argument Slices](functions#argument-slices) - Unpacking a variable number of arguments to an array.
+  * [Self unpack / Fat arrow](functions#fat-arrows-this-unpacks) - Unpacking the `this` object
 * [Let Expression](let-expression) - Binds values in an expression
   * [Unpacks](let-expression#unpacks)
   * [Reclusive bindings](let-expression#recursive-bindings)
