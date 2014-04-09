@@ -35,8 +35,8 @@
 
 ### Compiler
 * [Compiler command line tool](compiler)
-  * [Input and Output](compiler#Input-and-Output)
-  * [File watching](compiler#File-Watching) - Auto compile changed files
+  * [Input and Output](compiler#input-and-output)
+  * [File watching](compiler#file-watching) - Auto compile changed files
   * [Flags](compiler#flags)
 * [Inlining](inlining)
 
