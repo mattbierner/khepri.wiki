@@ -19,7 +19,7 @@ var cube := \x -> sqr(x) * x;
 cube 3;
 
 // But if we do some evil mutation
-sqr = \x -> x + 2;
+sqr = null;
 
 // We can't inline sqr anymore
 cube 3; // outputs: sqr(3) * 3;
