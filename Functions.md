@@ -136,6 +136,15 @@ mid(1, 2); // []
 mid(1); // []
 ```
 
+You can use a argument slices without any other parameters to convert the arguments object to a regular array.
+
+```
+// This will always return a Javascript array of the arguments.
+var args := \...a -> a;
+
+args(1, 2, 3).map(+, 1); // [2, 3, 4]
+```
+
 ## Fat Arrows this Unpacks
 Khepri remove the `this` expression (`this` is still a keyword) in favor of using explicit `this` bindings. The last element of an arguments pattern can optional be a `this` unpack of the form `= PATTERN`. This unpacks the `this` value a function is called with using a pattern.
 
