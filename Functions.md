@@ -132,6 +132,8 @@ Regular parameters may appear both before and after the slice unpack. Parameters
 var mid := \first ...mid last -> mid;
 
 mid(1, 2, 3, 4); // [2, 3]
+mid(1, 2); // []
+mid(1); // []
 ```
 
 ## Fat Arrows this Unpacks
