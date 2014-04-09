@@ -109,6 +109,8 @@ rest [1]; // [];
 rest []; // [];
 ```
 
+### Relative Unpacks
+
 Only one ellipsis pattern may appear per array pattern or argument list, but an arbitrary number of regular unpacks may be used both before and after an ellipsis pattern.
 
 ```
