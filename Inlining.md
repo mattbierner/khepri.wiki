@@ -13,8 +13,16 @@ var sqr =: \x -> x * x;
 var sqr = \x -> x * x;
 sqr 2; // here we can inline because we know what `sqr` is
 
-// But not here since the binding of `sqr` could change.
+// This too can be fully inlined at this point
+// because we can inline `cube` and we know what `sqr` is 
 var cube := \x -> sqr(x) * x;
+cube 3;
+
+// But if we do some evil mutation
+sqr = \x -> x + 2;
+
+// We can't inline sqr anymore
+cube 3; // outputs: sqr(3) * 3;
 ```
 
 ### Lambda Functions
