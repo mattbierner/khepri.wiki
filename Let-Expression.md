@@ -64,7 +64,7 @@ var a = 14
 let a = 3 in a * a; // 9
 ```
 
-Bound values will only be evaluated once no matter how many times they are used. Evaluation is in order, left to right.
+Bound values will only be evaluated once no matter how many times they are used. Evaluation is in-order, left to right.
 
 ### Recursive Bindings
 Recursive bindings allow a binding to access itself in its value. This is only useful when the value is a function. Recursive bindings use the `:=` operator in place of `=`.
