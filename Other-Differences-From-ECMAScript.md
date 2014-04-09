@@ -1,6 +1,6 @@
-## Modified
+# Modified
 
-# Restrict Assignment and Delete Expressions
+## Restrict Assignment and Delete Expressions
 Assignment is generally dangerous and allowing arbitrary assignments in expressions can make code difficult to reason about. However, without fundamental changes to the entire language, we need assignment. Therefore, Khepri restricts assignment and deletion to top level statements. The left hand side of assignment and delete
 expressions must be either an identifier or a member expression.
 
@@ -36,7 +36,8 @@ var re = `ab+c`g;
 ### Numeric Literals with Leading Decimals
 All numeric literals must begin with a digit. Literals like `.5` that are valid numbers in ECMAScript are not supported.
 
-## Removed
+# Removed
+
 ### This expression
 Use [fat arrow this unpacks](functions).
 
