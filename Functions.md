@@ -118,7 +118,7 @@ console.log(1, 2, \(x y z) -> x, 3, 4);
 ````
 
 ### Argument Slices
-A single [slice unpack](unpack-patterns#slice-unpack) can be used anywhere in an argument list to unpack a range of arguments to a array.
+A single [slice unpack](unpack-patterns#slice-unpack) can be used anywhere in an argument list to unpack a range of arguments to an array.
 
 ```
 var rest := \x ...xs -> xs;
