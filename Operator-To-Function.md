@@ -104,3 +104,32 @@ Note that logical operators, like regular functions, do not use short-circuit ev
 
 ### Ternary
 * `?`
+
+
+## Output
+Converting an operation to a function will add at most one declaration per operator to the header of the output file:
+
+```
+// Input
+foldl @ (+) @ 0;
+
+// Output
+var __add = \x y -> x + y;
+foldl.bind(null, _add, 0);
+```
+
+Multiple instances of a single, uncurried operator will always reference the same function in a file, not across multiple files.
+
+[Inlining](inlining) is used for operators converted to functions, and operators which inlining makes unreachable will not be added to the header.
+
+```
+// Input
+(+)(2, 3);
+(+, 2);
+```
+
+```
+// output
+6;
+\y -> 6 + y;
+```
