@@ -1,4 +1,4 @@
-Khepri's function syntax is less verbose and more expressive than the standard ECMAScript function syntax. A lambda syntax allows directly returning the result of an expression, and function can [unpack](unpacks) argument values and the `this` object in their parameter list.
+Khepri's function syntax is less verbose and more expressive than the standard ECMAScript function syntax. A lambda syntax allows directly returning the result of an expression and functions can [unpack](unpack-patterns) argument values and the `this` object in the parameter list.
 
 Khepri does not support function declarations, all functions are expressions.
 
@@ -141,4 +141,3 @@ var Vec2 = function\x y =self-> { self.x = x; self.y = y; };
 
 Vec2.prototype.scale = \s ={x y}-> new Vec2(s * x, s * x);
 ```
-
