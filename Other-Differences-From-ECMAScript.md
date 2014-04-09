@@ -31,8 +31,6 @@ grammar.
 var re = `ab+c`g;
 ```
 
-### Lexical Scoping, Redefinition, and Globals
-
 ### Numeric Literals with Leading Decimals
 All numeric literals must begin with a digit. Literals like `.5` that are valid numbers in ECMAScript are not supported.
 
