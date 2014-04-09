@@ -1,4 +1,4 @@
-Khepri functions are shorter and more powerful than regular ECMAScript functions. Lambda syntax for directly returning the result of an expression is supported and functions allow unpacking arguments and this bindings.
+Khepri's function syntax is less verbose and more expressive than the standard ECMAScript function syntax. A lambda syntax allows directly returning the result of an expression, and function can [unpack](unpacks) argument values and the `this` object in their parameter list.
 
 Khepri does not support function declarations, all functions are expressions.
 
