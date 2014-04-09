@@ -135,7 +135,7 @@ first_and_last_two [1, 2];  // [1, 2, undefined];
 An ellipsis pattern may also be unnamed and be used for documentation purposes or to unpack values relative to the end of an array.
 
 ```
-// Document that we take some arbitrary number of elements.
+// Document that we take an arbitrary number of args.
 var args := \a(...) -> a;
 
 // Create relative unpacks
