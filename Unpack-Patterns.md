@@ -128,3 +128,16 @@ first_and_last_two [1, 2, 3, 4, 5];  // [1, 4, 5];
 first_and_last_two [1, 2, 3];  // [1, 2, 3];
 first_and_last_two [1, 2];  // [1, 2, undefined];
 ```
+
+### Unnamed Slice
+An ellipsis pattern may also be unnamed and be used for documentation purposes or to unpack values relative to the end of an array.
+
+```
+// Document that we take some arbitrary number of elements.
+var args := \a(...) -> a;
+
+// Create relative unpacks
+var sum_first_and_last := \[f (...) l] -> f + l;
+
+var last := \[(...) l] -> l;
+```
