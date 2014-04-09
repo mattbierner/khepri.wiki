@@ -3,6 +3,7 @@
 ## Restrict Assignment and Delete Expressions
 Assignment is generally dangerous and allowing arbitrary assignments in expressions can make code difficult to reason about. However, without fundamental changes to the entire language, we need assignment. Therefore, Khepri restricts assignment and deletion to top level statements. 
 
+
 In a statement, any expression may either be a normal expression or either an assignment or delete expression:
 
 ```
@@ -13,17 +14,25 @@ a = {}; // also valid
 if (a = {}) {} // also valid
 
 b = (a = 4) + 3; // error, assignment used in expression
-3 = 4; // error, as lhs not identifier or member expression
 ```
 
 The left hand side of assignment and delete expressions must be either an identifier or a member expression.
+
+```
+3 = 4; // error, as lhs not identifier or member expression
+
+delete 3; // Also an error.
+```
+
+### Assignment Chaining
+
 Assignment expressions can be chained as long as the LHS of all assignment expressions is an identifier or a member expression.
 
 ```
 var a, b;
 a = b = 4; // this is ok
 a.x = b.y = 4; // this too
-a = b(1) = 4; // but not this
+a = b(1) = 4; // but not this because of the function call `b(1)`
 ```
 
 ### Switch Default Clause
