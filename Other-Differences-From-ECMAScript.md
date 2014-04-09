@@ -93,7 +93,7 @@ Array literals do not support empty elements or a trailing comma. Use an explici
 Object literals may not have a trailing comma.
 
 ### In Operator
-The in operator is not supported, but `in` remains a reserved word and is used by [let expression](let-expressions).
+The in operator is not supported, but `in` remains a reserved word and is used by [let expression](let-expression).
 
 ### For In Statement
 Since the `in` operator is not supported, `for-in` statement is also not supported. Other solutions usually exist, such as `forEach`.
