@@ -35,13 +35,13 @@ a.x = b.y = 4; // this too
 a = b(1) = 4; // but not this because of the function call `b(1)`
 ```
 
-### Switch Default Clause
+## Switch Default Clause
 The default clause in a switch statement remains optional, but must be the last clause in the switch statement.
 
-### Object Literal Keys
+## Object Literal Keys
 Like JSON, object literal keys must be strings. ECMAScript normally allows number and identifier key values as well.
 
-### Regular Expression Literal Syntax
+## Regular Expression Literal Syntax
 Backticks are used to mark the start and the end of regular expressions instead of slashes. This eliminates the need for having two top level elements in the 
 grammar.
 
@@ -49,31 +49,31 @@ grammar.
 var re = `ab+c`g;
 ```
 
-### Numeric Literals with Leading Decimals
+## Numeric Literals with Leading Decimals
 All numeric literals must begin with a digit. Literals like `.5` that are valid numbers in ECMAScript are not supported.
 
 # Removed
 
-### This expression
+## This expression
 Use [fat arrow this unpacks](functions).
 
-### Function Declarations
+## Function Declarations
 Function declarations are not necessary. Use [function expressions](functions).
 
-### Object Literal getters and setter syntax
+## Object Literal getters and setter syntax
 The `get` and `set` syntax in object literals is not supported. Use `Object.defineProperty`.
 
-### Sequence Expressions
+## Sequence Expressions
 Comma separated sequences of expressions are not allowed. An expression must be 
 a single expression. The syntax is reused for curry expressions.
 
-### ECMAScript style With Statement
+## ECMAScript style With Statement
 ECMAScript's with statement is not supported. Khepri repurposes the [with statement](with-statement) to behave like a statement level let binding.
 
-### Labeled Statements
+## Labeled Statements
 Make language more ambiguous.
 
-### Semicolon Insertion and Significant Whitespace
+## Semicolon Insertion and Significant Whitespace
 Semicolon insertion is not supported and whitespace is no longer significant.
 Real semicolons must always be used.
 
@@ -93,10 +93,10 @@ Array literals do not support empty elements or a trailing comma. Use an explici
 Object literals may not have a trailing comma.
 
 ### In Operator
-The in operator is not supported, but 'in' remains a reserved word and is used in let expressions
+The in operator is not supported, but `in` remains a reserved word and is used by [let expressions](let-expressions).
 
 ### For In Statement
-Since the 'in' operator is not supported, for in statements are also not supported. Other solutions usually exist, such as 'forEach'.
+Since the `in` operator is not supported, `for-in` statement is also not supported. Other solutions usually exist, such as `forEach`.
 
 ### Increment and Decrement Operators
 Where mutable state must be used, make it more explicit. 
