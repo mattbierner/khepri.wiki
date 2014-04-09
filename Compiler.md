@@ -72,6 +72,21 @@ dist/
         file3.js
 ```
 
+## File Watching
+Instead of directly compiling input to output, the Khepri compiler can watch a file or directory for changes and auto compile changed files with the `-w` flag.
+
+```
+# Auto compile `my_file.kep` to `my_file.js` whenever `my_file.kep` changes
+$ khepri -w my_file.kep -o my_file.js
+```
+
+All the standard flags and options will work, including watching an input directory and compiling to an output directory
+
+```
+# Auto compile any changed file in `lib` to an output file in `dist`
+$ khepri -w lib -o dist
+```
+
 ## Flags
 
 ### `--help`
