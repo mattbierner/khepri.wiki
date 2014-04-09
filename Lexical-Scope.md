@@ -71,10 +71,12 @@ var f = \x -> { x = 3; return x + 1; }; // error, x is immutable
 ```
 
 ## Globals
-You can declare a global using a `static` variable declarations. Builtin globals are already declared, but this does not include any DOM objects.
+You can declare the existence of a global variable using a `static` variable declarations. Builtin globals are already declared, but this does not include any DOM objects.
 
 ```
-static define; // declare that a global called 'define' exists
+// declare that `define` is a variable in the global scope
+static define;
+
 define([], \() -> {
     var props = {'x': {'value': 3}};
     return Object.keys({}, props); // 'Object' builtin ok even without explicit static.
