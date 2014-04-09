@@ -117,7 +117,24 @@ foldl @ (+) @ 0;
 ```
 // Output
 var __add = \x y -> x + y;
-foldl.bind(null, _add, 0);
+foldl.bind(null, __add, 0);
+```
+
+Uncurried operators therefore evaluate to simple object references, and can be used with very little overhead
+
+```
+// Input
+// In the body of the for loop, `(+)` is just a reference and
+// does not declare a new function every iteration
+for (var i = 0; i < 10000; i = i + 1)
+    f(i, (+));
+```
+
+```
+// Output
+var __add = \x y -> x + y;
+for (var i = 0; i < 10000; i = i + 1)
+    f(i, __add);
 ```
 
 Multiple instances of a single, uncurried operator will always reference the same function in a file, not across multiple files.
