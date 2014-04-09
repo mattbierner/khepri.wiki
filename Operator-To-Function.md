@@ -150,5 +150,5 @@ Multiple instances of a single, uncured operator will always reference the same 
 ```
 // Output
 6;
-\y -> 6 + y;
+\y -> 2 + y;
 ```
