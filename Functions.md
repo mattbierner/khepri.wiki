@@ -117,6 +117,23 @@ static console;
 console.log(1, 2, \(x y z) -> x, 3, 4);
 ````
 
+### Argument Slices
+A single [slice unpack](unpack-patterns#slice-unpack) can be used anywhere in an argument list to unpack a range of arguments to a array.
+
+```
+var rest := \x ...xs -> xs;
+
+rest(1, 2, 3, 4); // [2, 3, 4]
+```
+
+Regular parameters may appear both before and after the slice unpack. Parameters after the slice are taken relative to the end of the argument list. The slice unpack may collapse to contain zero elements:
+
+```
+var mid := \first ...mid last -> mid;
+
+mid(1, 2, 3, 4); // [2, 3]
+```
+
 ## Fat Arrows this Unpacks
 Khepri remove the `this` expression (`this` is still a keyword) in favor of using explicit `this` bindings. The last element of an arguments pattern can optional be a `this` unpack of the form `= PATTERN`. This unpacks the `this` value a function is called with using a pattern.
 
