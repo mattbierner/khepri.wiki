@@ -72,20 +72,19 @@ A function can be named by prefixing the declaration with the `function` keyword
 
 ```
 // Named function expressions
-function f \x -> (x < 10 ? f(x + 1) : x);
-function f \x -> { return (x < 10 ? f(x + 1) : x); };
+function f \x -> ?x < 10 : f(x + 1) : x;
 ```
 
 Using `function` without giving a name is also valid:
 
 ```
-var f = function \x -> (x < 10 ? f(x + 1) : x);
+var f = function \x -> ?x < 10 : f(x + 1) : x;
 ```
 
 Like ECMAScript functions, the function name is only in scope inside the body of the function:
 
 ```
-function f \x -> (x < 10 ? f(x + 1) : x);
+function f \x -> ?x < 10 : f(x + 1) : x;
 f(); // error, f not in scope
 ```
 
