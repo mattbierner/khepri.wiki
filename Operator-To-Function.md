@@ -112,7 +112,9 @@ Converting an operation to a function will add at most one declaration per opera
 ```
 // Input
 foldl @ (+) @ 0;
+```
 
+```
 // Output
 var __add = \x y -> x + y;
 foldl.bind(null, _add, 0);
@@ -129,7 +131,7 @@ Multiple instances of a single, uncurried operator will always reference the sam
 ```
 
 ```
-// output
+// Output
 6;
 \y -> 6 + y;
 ```
