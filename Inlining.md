@@ -18,10 +18,10 @@ var cube := \x -> sqr(x) * x;
 ```
 
 ### Lambda Functions
-Only lambda functions may be inlined. A lambda functions has the following properties:
+Only lambda functions may be inlined. Lambda functions have the following properties:
 
 * Expression body. Functions with block bodies cannot be inlined.
-* Does not use a fat arrow unpack.
+* Does not use a [fat arrow unpack](function#fat-arrows-this-unpacks).
 
 
 ## Rules for Inlining a Function Call
