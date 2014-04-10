@@ -38,9 +38,6 @@ a = b(1) = 4; // but not this because of the function call `b(1)`
 ## Switch Default Clause
 The default clause in a switch statement remains optional, but must be the last clause in the switch statement.
 
-## Object Literal Keys
-Like JSON, object literal keys must be strings. ECMAScript normally allows number and identifier key values as well.
-
 ## Regular Expression Literal Syntax
 Backticks are used to mark the start and the end of regular expressions instead of slashes. This eliminates the need for having two top level elements in the 
 grammar.
