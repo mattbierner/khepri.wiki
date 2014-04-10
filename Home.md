@@ -3,7 +3,7 @@
 ### Core
 * [Literals](literals)
 * [Comments and Whitespace](Comments-and-Whitespace)
-* [Lexical Scope](lexical-scope)
+* [Scope and Bindings](lexical-scope)
   * [Globals](lexical-scope#globals)
   * [Mutable and Immutable bindings](lexical-scope#binding-mutability) 
 * [Unpacks](unpack-patterns)
