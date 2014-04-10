@@ -70,6 +70,40 @@ g = 323; // Error, g is immutable
 var f = \x -> { x = 3; return x + 1; }; // error, x is immutable
 ```
 
+### Making a Mutable Binding Immutable
+A previously mutable binding can be marked immutable with a `:=` assignment expression. This is the recommended practice for package exports as it can catch programmer errors, allows [inlining](inlining), and better documents the package exports.
+
+```
+var x = 2;
+x = 4;
+x := 10; 
+x = 5; // error
+```
+
+A binding may only be marked immutable in the same scope in which it was declared.
+
+```
+var x = 2;
+
+{
+    x := 10; // Error, not in same scope.
+}
+
+if (x > 0) x := 10; // And error here too.
+
+for (x := 10 ; ; ) ... // And here.
+```
+
+This also works with chaining
+
+```
+var x, y, z;
+
+// `x` and `z` are now immutable, but not `y`.
+x := y = z := 10;
+```
+
+
 ## Globals
 You can declare the existence of a global variable using a `static` variable declarations. Builtin globals are already declared, but this does not include any DOM objects.
 
