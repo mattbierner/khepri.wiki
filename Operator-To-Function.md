@@ -71,6 +71,7 @@ Note that logical operators, like regular functions, do not use short-circuit ev
 * `!`
 * `++`
 * `--`
+* `.ID` - Non computed member `a.ID`
 
 ### Binary
 * `instanceof`
@@ -98,13 +99,12 @@ Note that logical operators, like regular functions, do not use short-circuit ev
 * `\>>`
 * `<\`
 * `<<\`
-* `.` - Computed member
+* `.` - Computed member `a.(b)`
 * `@` - Binary curry only. `a @ b`
 * `new` - Binary version only. `new a b`
 
 ### Ternary
 * `?`
-
 
 ## Output
 Converting an operator to a function will add at most one declaration per operator to the header of the output file:
