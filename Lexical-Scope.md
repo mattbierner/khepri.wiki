@@ -71,7 +71,7 @@ var f = \x -> { x = 3; return x + 1; }; // error, x is immutable
 ```
 
 ### Making a Mutable Binding Immutable
-A previously mutable binding can be marked immutable with a `:=` assignment expression. This is the recommended practice for package exports as it can catch programmer errors, allows [inlining](inlining), and better documents the package exports.
+A previously mutable binding can be marked immutable with a `:=` assignment expression. This is the recommended practice for [package exports](packages#exports) as it can catch programmer errors, allows [inlining](inlining), and better documents the package exports.
 
 ```
 var x = 2;
