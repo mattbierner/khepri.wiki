@@ -1,3 +1,5 @@
+Other optimizations besides [inlining](inlining).
+
 ## Constant Propagation
 
 Khepri will attempt to propagate constants though expressions, and reduce simple expressions:
