@@ -33,6 +33,10 @@ As demonstrated by the constant propagation example, the Khepri compiler can als
 * Indexing into a constant array or string with a number property.
 
 
+An constant expression:
+
+* Is composed only of primitives (string, number, boolean) or values that constant propagation and reduction can make primitives.
+
 ## Binding Reachability
 In order to generate more efficient output, the Khepri compiler automatically prunes any bindings that are never used.
 
