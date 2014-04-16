@@ -39,7 +39,8 @@
   * [Input and Output](compiler#input-and-output)
   * [File watching](compiler#file-watching) - Auto compile changed files
   * [Flags](compiler#flags)
-* [Inlining](inlining)
+* [Compiler Optimizations](compiler-optimizations)
+  * [Inlining](inlining)
 
 ### Other Tooling
 * [Git pre-commit hook](https://gist.github.com/mattbierner/8529020) to auto compile changed Khepri files before commit.
