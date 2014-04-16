@@ -16,10 +16,10 @@ if (a = {}) {} // also valid
 b = (a = 4) + 3; // error, assignment used in expression
 ```
 
-The left hand side of assignment and delete expressions must be either an identifier or a member expression.
+The left hand side of assignment and delete expressions must be a member expression.
 
 ```
-3 = 4; // error, as lhs not identifier or member expression
+3 = 4; // error, as lhs not member expression
 
 delete 3; // Also an error.
 ```
