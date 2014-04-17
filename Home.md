@@ -26,6 +26,8 @@
 * [With Statement](with-statement) - Binds values in a statement
   * [Package imports](with-statement#import-pattern)
 * [Packages](packages)
+  * [Exports](packages#exports)
+  * [Imports](packages#imports)
 * [Variable Declarations](variable-declarations)
 * [Operator To Function](Operator-To-Function) - Converting built in operators to functions
 
