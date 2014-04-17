@@ -15,12 +15,14 @@ A math package, exporting two symbols `min` and `max`:
 ```
 package (min max)
 {
-    min = \x, y -> (x < y ? x : y);
-    max = \x, y -> (x < y ? y : x);
+    min := \x y -> ?x < y : x : y;
+    max := \x y -> ?x < y : y : x;
 }
 ```
 
-The exported symbol name is the name other packages use to access the symbol. Order of exports does not matter, but the exports must be unique. Exports create local variables for that export in the package body. The value for the exported symbol is taken from the symbol's value at the end of the package body.
+The exported symbol name is the name other packages use to access the symbol. Order of exports does not matter, but the exports must be unique.
+
+Exports create local variables for that export in the package body. The value for the exported symbol is taken from the symbol's value at the end of the package body. Package exports start as mutable bindings. The `:=` assignment operator may be used to mark an export immutable after the assignment.
 
 #### Export Aliases
 Sometimes you need to use a different internal name for an exported symbol. Export aliases allow this:
