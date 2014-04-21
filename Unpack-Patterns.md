@@ -1,4 +1,4 @@
-Khepri introduces syntax to unpack values while binding identifiers. Unpacks allow more concise code and can be used in [function parameters lists](functions), [let expressions](let-expression), and [with expressions](with-expression).
+Khepri introduces syntax to unpack values while binding identifiers. Unpacks allow more concise code and can be used in [function parameters lists](functions), [let expressions](let-expression), and [with statements](with-statement).
 
 
 ## General Notes
