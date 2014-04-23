@@ -136,7 +136,7 @@ mid(1, 2); // []
 mid(1); // []
 ```
 
-You can use a argument slices without any other parameters to convert the arguments object to a regular array.
+An argument slice can be used to convert the arguments object to a regular array.
 
 ```
 // This will always return a Javascript array of the arguments.
