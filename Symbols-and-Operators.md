@@ -192,7 +192,7 @@ Function calls have the same precedence as member access expressions.
 f.g.x(3).y // ( (f.g.x)(3) ).y
 ```
 
-### `@` - Curry Operator
+### `@` - Partial Application Operator
 `TARGET @ ARG1`, `TARGET @ (ARG1, ARG2, ...)`
 
 Curry a function with a set of zero or more arguments. Returns a copy of the function. 
