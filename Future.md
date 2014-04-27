@@ -1,5 +1,36 @@
 Ideas and thoughts on future features.
 
+# Case Expression
+As a generalization of Functions, let expressions, and the conditional expression.
+
+```
+|- PATTERN_LIST -| GUARD -> BODY
+
+|- PATTERN_LIST =self-| GUARD -> BODY
+```
+
+Where:
+* `PATTERN_LIST` is zero or more unpacks, such as are found in a function expression.
+* `GUARD` is an optional expression evaluated after the pattern list bindings that determines if the body should be run.
+* `BODY` is an expression run when GUARD evaluates to true.
+
+
+Forms:
+```
+|- PATTERN_LIST -| GUARD -> BODY
+|- PATTERN_LIST -> BODY
+|--| GUARD -> BODY
+```
+
+Chaining:
+
+```
+var fib := 
+    |- x -| x < 2 -> x
+    |- x          -> fib(x - 1) + fib(x - 2);
+```
+
+
 # Do Expression
 
 ```
