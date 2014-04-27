@@ -14,6 +14,7 @@ Where:
 * `GUARD` is an optional expression evaluated after the pattern list bindings that determines if the body should be run.
 * `BODY` is an expression run when GUARD evaluates to true.
 
+Output is a function.
 
 Forms:
 ```
