@@ -10,7 +10,7 @@
   * [Object and array unpacks](unpack-patterns#array-pattern)
   * [Slice unpacks](unpack-patterns#slice-unpack)
 * [Symbols and Operators](Symbols-and-Operators)
-  * [Partial Application](Symbols-and-Operators#---curry-operator)
+  * [Partial Application](Symbols-and-Operators#---partial-application-operator)
   * [Compose](Symbols-and-Operators#-and----forward-composition-operator)
   * [Pipe](Symbols-and-Operators#---pipe-operator)
 
