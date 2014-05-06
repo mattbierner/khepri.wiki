@@ -165,7 +165,7 @@ This can also be restricted to a local scope:
 ```
 
 ### Operator To Function
-You can convert your fancy operators back to functions as you can with any operator:
+You can convert your fancy operators [back to functions](operator-to-function) too:
 
 ```
 var (**) = Math.pow;
