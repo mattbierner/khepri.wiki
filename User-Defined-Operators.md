@@ -80,7 +80,9 @@ Unlike prefix ops, the compiler will not group or split ops, including the case 
 ## Usage
 
 ### Declaration
-User defined operators may be defined in a variable declaration, [let expression](let-expression), or [with statement](with-statement). Simply wrap the operator in parens:
+User defined operators may be defined in a [variable declaration](variable-declarations), [let expression](let-expression), or [with statement](with-statement).
+
+Simply wrap the operator in parens:
 
 ```
 var (**) := Math.pow;
