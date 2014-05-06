@@ -129,9 +129,21 @@ package with
 
 
 ### Scoping
-Operators follow the same lexical scoping rules as identifiers
+Operators follow the same lexical scoping rules as identifiers.
 
-### Hiding Existing Ops
+#### Mutation
+Like identifiers, user defined operators resolve to the current value of the operator (although only using [immutable bindings](variable-declarations) is strongly encouraged, especially for operators):
+
+```
+var (+) = \x y -> [x, y];
+1 + 2; // [x, y];
+
+(+) = (*);
+
+1 + 2; // 2
+```
+
+#### Hiding Existing Ops
 You can locally hide/overload any builtin ECMAScript operator.
 
 ```
@@ -143,7 +155,8 @@ a === b && c === d;
 a.eq(b) && c.eq(d);
 ```
 
-This can also be restricted to local use
+This can also be restricted to a local scope:
+
 ```
 1 + (let (+) = (-) in 2 + 3 + 4) + 5;
 
@@ -170,4 +183,20 @@ var (**) = Math.pow;
 [1, 2, 3].map(_ ** 2); // [1, 4, 9]
 ```
 
+
+## Overhead
+User defined ops evaluate to, at worst, a single function call per operator. When the user defined operator is a lambda function, [inlining](inlining) may remove the call overhead entirely.
+
+```
+// Input ----
+static a, b, c, d;
+var (===) = \x y -> x.eq(y);
+a === b && c === d;
+
+// Compiler Output ----
+var x, y, x0, y0;
+(((x = a), (y = b), x.eq(y)) && ((x0 = c), (y0 = d), x0.eq(y0)));
+```
+
+User defined ops add, at most, a function per declaration. This pruned if found to be unreachable.
  
