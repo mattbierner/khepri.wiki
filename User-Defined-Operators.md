@@ -14,7 +14,7 @@ Prefix ops all have the same precedence.
 During lexing and parsing, Khepri tokenizes prefix ops without whitespace separators as compound ops. The compiler splits compound ops by matching the longest available operators:
 
 ```
-var (!~) = ...;
+var (!~) = (_ > 0);
 
 !!~!!~3;
 // Is tokenized to
