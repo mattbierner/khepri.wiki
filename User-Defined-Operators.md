@@ -1,31 +1,60 @@
 **This page details an upcoming feature not supported the current  Khepri release V0.24.**
 
 
-Khepri allows programers to create and use custom prefix unary and infix binary operators that behave like normal ECMAScript operators.
+Khepri allows the programer to define and use custom prefix unary and infix binary operators. User defined operators behave just like normal ECMAScript operators, and give the language additional expressive power.
 
 ## Operation Declaration
-In order to support compilation without using a linker, Khepri user defined operators must meet a few conditions.
 
 ### Prefix Op
-Prefix operators must start with one of: `~`, `~`, `++`, `--` followed by zero or more of any of the following characters: `?:+-*/%|&^<>=!~@`
+A user defined prefix operator must start with one of: `~`, `~`, `++`, `--`, followed by zero or more of the characters: `?+-*/%|&^<>=!~@`
 
 Prefix ops all have the same precedence.
 
-During lexing and parsing, Khepri will tokenize prefix ops without whitespace separators as compound ops. The compiler splits compound ops by matching the longest available operators:
+#### Splitting
+During lexing and parsing, Khepri tokenizes prefix ops without whitespace separators as compound ops. The compiler splits compound ops by matching the longest available operators:
 
 ```
 var (!~) = ...;
 
 !!~!!~3;
 // Is tokenized to
-! !~ ! !~ 3;
+!  !~  !  !~  3;
 ```
 
 ### Infix Op
-An user infix operator must be some builtin Khepri [operator](Symbols-and-Operators) followed by zero or more of any of the following characters: `?:+-*/%|&^<>=!~@`
+A user defined infix operator must start with a builtin Khepri [operator](Symbols-and-Operators), followed by zero or more of the characters: `?+-*/%|&^<>=!~@`
 
-Infix operators inherit their precedence from the builtin Khepri operator they are prefixed with.
+The following builtin operators may be extended:
+* `+`
+* `-`
+* `*`
+* `/`
+* `%`
+* `&&` // user ops cannot short circuit 
+* `||`
+* `<<`
+* `>>`
+* `>>>`,
+* `<=`
+* `<`
+* `>=`
+* `>`,
+* `===`
+* `!==`
+* `==`
+* `!=`
+* `&`
+* `|`
+* `^`,
+* `|>`
+* `<|`
+* `\>`
+* `\>>`
+* `<\`
+* `<<\`
 
+#### Precedence
+Infix operators inherit their precedence from the builtin Khepri operator they start with:
 
 ```
 // The prefix for this is `+` so it has same precedence as `+`
@@ -40,6 +69,7 @@ var (<*>) = \f x -> Array.prototype.map.call(x, f);
 [1, 2, 3] +|+ ((*2) <*> ([4, 5, 6] +|+ [7, 8, 9]));
 ```
 
+#### Whitespace
 Unlike prefix ops, the compiler will not group or split ops, including the case where a binary could be split into a binary and unary.
 
 ```
