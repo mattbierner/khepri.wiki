@@ -1,4 +1,4 @@
-Most Khepri builtin operators and all [user defined operators](User-Defined-Operators) can be converted to functions by wrapping them in parentheses:
+Most Khepri builtin operators, and all [user defined operators](User-Defined-Operators), can be converted to a function by wrapping the operator in parentheses:
 
 ```
 var add = (+);
@@ -12,7 +12,7 @@ This allows operators to be passed directly to functions:
 ```
 
 ## Currying
-As shorthand for curing an operator, you can including curried arguments in the parentheses.
+As shorthand for currying a binary operator, you can include curried arguments in the parentheses.
 
 ```
 var add10 = (+, 10);
@@ -139,7 +139,7 @@ for (var i = 0; i < 10000; i = i + 1)
 
 Multiple instances of a single, uncured operator will always reference the same function in a file, not across multiple files. So although you can safely set properties or perform equality tests on converted operators in a single file, this behavior is not recommended.
 
-[Inlining](inlining) is used for converted  operators, and converted operators which inlining makes unreachable will not be added to the header.
+[Inlining](inlining) is used for converted operators, and converted operators that inlining makes unreachable will not be added to the header.
 
 ```
 // Input
