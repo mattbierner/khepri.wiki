@@ -22,7 +22,10 @@ var (!~) = ...;
 ```
 
 ### Infix Op
-An infix operator must start with a builtin Khepri operator. Infix operators inherit their precedence from the builtin Khepri operator they are prefixed with.
+An user infix operator must be some builtin Khepri [operator](operators-and-symbols) followed by zero or more of any of the following characters: `?:+-*/%|&^<>=!~@`
+
+Infix operators inherit their precedence from the builtin Khepri operator they are prefixed with.
+
 
 ```
 // The prefix for this is `+` so it has same precedence as `+`
