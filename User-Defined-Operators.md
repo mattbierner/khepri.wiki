@@ -22,7 +22,7 @@ var (!~) = ...;
 ```
 
 ### Infix Op
-An user infix operator must be some builtin Khepri [operator](operators-and-symbols) followed by zero or more of any of the following characters: `?:+-*/%|&^<>=!~@`
+An user infix operator must be some builtin Khepri [operator](Symbols-and-Operators) followed by zero or more of any of the following characters: `?:+-*/%|&^<>=!~@`
 
 Infix operators inherit their precedence from the builtin Khepri operator they are prefixed with.
 
@@ -50,7 +50,7 @@ Unlike prefix ops, the compiler will not group or split ops, including the case 
 ## Usage
 
 ### Declaration
-You can declare a user defined op in any binding or variable declaration by wrapping the operator in parens:
+User defined operators may be defined in a variable declaration, [let expression](let-expression), or [with statement](with-statement). Simply wrap the operator in parens:
 
 ```
 var (**) := Math.pow;
@@ -58,14 +58,20 @@ let (**) = Math.pow in ...;
 with (**) = Math.pow in { ... }
 ```
 
-### Function
-User defined ops may also appear in a function's parameters:
+#### As a Parameter / Subunpack
+User defined ops may also appear as function parameter:
 
 ```
 var do := \(+) -> \a b -> a + b;
 
 var f = do \ x y -> [x, y];
 f(1, 2); // [1, 2] 
+```
+
+Or the operator maybe part of a binding unpack :
+
+```
+let [(+), (-), (*), (/), (%)] = math in ...;
 ```
 
 ### Imports/Exports
