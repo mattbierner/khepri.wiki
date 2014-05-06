@@ -198,5 +198,5 @@ var x, y, x0, y0;
 (((x = a), (y = b), x.eq(y)) && ((x0 = c), (y0 = d), x0.eq(y0)));
 ```
 
-User defined ops add, at most, a function per declaration. This pruned if found to be unreachable.
+User defined ops add, at most, a function per declaration. As the above example shows, this is pruned if found to be unreachable after inlining. 
  
