@@ -47,6 +47,23 @@ Unlike prefix ops, the compiler will not group or split ops, including the case 
 ## Usage
 
 ### Declaration
+You can declare a user defined op in any binding or variable declaration by wrapping the operator in parens:
+
+```
+var (**) := Math.pow;
+let (**) = Math.pow in ...;
+with (**) = Math.pow in { ... }
+```
+
+### Function
+User defined ops may also appear in a function's parameters:
+
+```
+var do := \(+) -> \a b -> a + b;
+
+var f = do \ x y -> [x, y];
+f(1, 2); // [1, 2] 
+```
 
 ### Imports/Exports
 Packages can import and export any user defined operator:
@@ -70,8 +87,8 @@ package with
 
 
 
-
-#29 # Scoping
+### Scoping
+Operators follow the same lexical scoping rules as identifiers
 
 ### Hiding Existing Ops
 You can locally hide/overload any builtin ECMAScript operator.
@@ -85,11 +102,31 @@ a === b && c === d;
 a.eq(b) && c.eq(d);
 ```
 
-Operators follow the same lexical scoping rules as identifiers:
-
+This can also be restricted to local use
 ```
 1 + (let (+) = (-) in 2 + 3 + 4) + 5;
 
 // outputs ----
 1 + 2 - 3 - 4 + 5
 ```
+
+### Operator To Function
+You can convert your fancy operators back to functions as you can with any operator:
+
+```
+var (**) = Math.pow;
+
+(**)(2, 3); // 8
+
+[1, 2, 3].map(**, 2); // [2, 4, 8]
+```
+
+Binary ops can also be flipped and curried:
+
+```
+var (**) = Math.pow;
+
+[1, 2, 3].map(_ ** 2); // [1, 4, 9]
+```
+
+ 
