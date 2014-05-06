@@ -34,11 +34,11 @@ The following builtin operators may be extended:
 * `||`
 * `<<`
 * `>>`
-* `>>>`,
+* `>>>`
 * `<=`
 * `<`
 * `>=`
-* `>`,
+* `>`
 * `===`
 * `!==`
 * `==`
