@@ -29,7 +29,8 @@
   * [Exports](packages#exports)
   * [Imports](packages#imports)
 * [Variable Declarations](variable-declarations)
-* [Operator To Function](Operator-To-Function) - Converting built in operators to functions
+* [User Defined Operators](User-Defined-Operators) - Defining and using custom prefix and infix ops.
+* [Operator To Function](Operator-To-Function) - Converting operators to functions.
 
 ### Other
 * [Other Differences From ECMAScript](Other-Differences-From-ECMAScript)
