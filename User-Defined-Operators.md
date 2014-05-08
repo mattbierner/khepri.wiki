@@ -22,7 +22,9 @@ var (!~) = (_ > 0);
 ```
 
 ### Infix Op
-A user defined infix operator must start with a builtin Khepri [operator](Symbols-and-Operators), followed by zero or more of the characters: `?+-*/%|&^<>=!~@`
+A user defined infix operator must start with a builtin Khepri [operator](Symbols-and-Operators), followed by zero or more of the characters: `?+-*/%|&^<>=!~@`.
+
+A user defined infix operator may not be: `->`, `-|`, `|-` which have a special meaning in the language. But you can use ops like `->-` or `-|+`.
 
 The following builtin operators may be extended:
 * `+`
