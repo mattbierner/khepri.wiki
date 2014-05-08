@@ -82,7 +82,7 @@ Unlike prefix ops, the compiler will not group or split ops, including the case 
 ## Usage
 
 ### Declaration
-User defined operators may be defined in a [variable declaration](variable-declarations), [let expression](let-expression), or [with statement](with-statement).
+User defined operators may be defined in a [variable declaration](variable-declarations), [let expression](let-expression), or [with statement](with-statement). Prefix operators should be bound to unary functions, infix operators to binary functions.
 
 Simply wrap the operator in parens:
 
