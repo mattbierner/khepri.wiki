@@ -233,9 +233,9 @@ Both the target function and the curried arguments are evaluated once when the c
 The `\>` and `\>>` operators composes two functions into a new function. Using the `\>` operator, the resulting function takes a single argument while the result of the `\>>` takes an arbitrary number of arguments.
 
 ```
-// pseudo code for operators
-var (\>) = \a, b -> \x -> b(a(x));
-var (\>>) = \a, b -> \args(...) -> b(a.apply(null, args));
+// Translation
+var (\>) = \a b -> \x -> b(a(x));
+var (\>>) = \a b -> \-args(...)-> b(a.apply(null, args));
 ```
 
 The compose function is like F#'s `>>` operator but the reverse of Haskell's `.`.
@@ -243,8 +243,8 @@ The compose function is like F#'s `>>` operator but the reverse of Haskell's `.`
 The composition operators are right associative and have the lowest precedence than everything except the binary logical operators. Both `\>` and `\>>` have the same precedence, and also have the same precedence as the reverse composition operators. They have higher precedence than the pipe operator.
 
 ```
-var f = \x -> x + 10,
-    g = \x -> x / 2;
+var f = (+ 10),
+    g = (_ / 2);
 
 (g \> f)(4); // 12
 (f \> g)(4); // 7
@@ -259,14 +259,14 @@ composition operators with their arguments flipped:
 
 ```
 var (<\) = \f, g -> \x -> f(g(x));
-var (<<\) = \g, g -> \args(...) -> f(g.apply(null, args));
+var (<<\) = \g, g -> \-args(...)-> f(g.apply(null, args));
 ```
 
 The reverse compose operators are left associative and have the same precedence as the forward compose operators:
 
 ```
-var f = \x -> x + 10,
-    g = \x -> x / 2;
+var f = (+ 10),
+    g = (_ / 2);
 
 (f <\ g)(10); // 15
 
@@ -281,8 +281,7 @@ var f = \x -> x + 10,
 The `|>` operator applies a function on the right to input on the left.
 
 ```
-// pseudo-code
-var (|>) = \x, f -> f(x);
+var (|>) := \x f -> f(x);
 ```
 
 The `|>` is left associative and has lower precedence than the conditional and
@@ -292,8 +291,8 @@ The pipe operator is useful for chaining multiple functions together in a more
 readable way.
 
 ```
-var f = \x -> x + 10,
-    g = \x -> x / 2;
+var f = (+ 10),
+    g = (_ / 2);
 
 // Basic
 10 |> g; // 5
@@ -315,8 +314,7 @@ var f = \x -> x + 10,
 The `<|` operator behaves the same as the pipe operator with its arguments flipped:
 
 ```
-// pseudo-code
-var (<|) = \f, x -> f(x);
+var (<|) = \f x -> f(x);
 ```
 
 This is the same as a normal function call, but because `<|` has a lower precedence it allows parenthesis to be omitted:
@@ -334,8 +332,8 @@ f(map((!)));
 The reverse pipe is right associative and has equal precedence as the regular pipe operator:
 
 ```
-var f = \x -> x + 10,
-    g = \x -> x / 2;
+var f = (+ 10),
+    g = (_ / 2);
 
 g <| 10; // 5
 
