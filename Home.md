@@ -5,10 +5,10 @@
 * [Comments and Whitespace](Comments-and-Whitespace)
 * [Scope and Bindings](lexical-scope)
   * [Globals](lexical-scope#globals)
-  * [Mutable and Immutable bindings](lexical-scope#binding-mutability) 
+  * [Mutable and Immutable Bindings](lexical-scope#binding-mutability) 
 * [Unpacks](unpack-patterns)
-  * [Object and array unpacks](unpack-patterns#array-pattern)
-  * [Slice unpacks](unpack-patterns#slice-unpack)
+  * [Object and Array Unpacks](unpack-patterns#array-pattern)
+  * [Slice Unpacks](unpack-patterns#slice-unpack)
 * [Symbols and Operators](Symbols-and-Operators)
   * [Partial Application](Symbols-and-Operators#---partial-application-operator)
   * [Compose](Symbols-and-Operators#-and----forward-composition-operator)
@@ -16,15 +16,15 @@
 
 ### Elements
 * [Functions](functions) - Lambda syntax
-  * [Named functions](functions#named-functions)
-  * [Arguments unpack](functions#arguments-pattern) - Unpacking the arguments object
+  * [Named Functions](functions#named-functions)
+  * [Arguments Unpack](functions#arguments-pattern) - Unpacking the arguments object
   * [Argument Slices](functions#argument-slices) - Unpacking a variable number of arguments to an array.
-  * [Self unpack / Fat arrow](functions#fat-arrows-this-unpacks) - Unpacking the `this` object
+  * [Self Unpack / Fat Arrow](functions#fat-arrows-this-unpacks) - Unpacking the `this` object
 * [Let Expression](let-expression) - Binds values in an expression
   * [Unpacks](let-expression#unpacks)
-  * [Reclusive bindings](let-expression#recursive-bindings)
+  * [Reclusive Bindings](let-expression#recursive-bindings)
 * [With Statement](with-statement) - Binds values in a statement
-  * [Package imports](with-statement#import-pattern)
+  * [Package Imports](with-statement#import-pattern)
 * [Packages](packages)
   * [Exports](packages#exports)
   * [Imports](packages#imports)
