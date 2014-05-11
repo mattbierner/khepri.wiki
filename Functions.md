@@ -102,10 +102,10 @@ f(1, 3, {'z': 5}); // 9
 ```
 
 ### Explicit
-The explicit arguments unpacks also allows unpacking the `arguments` object itself. After `\`, an optional identifier pattern is followed by a parenthesized comma-optional list of patterns for the individual argument unpacks.
+The explicit arguments unpacks also allows unpacking the `arguments` object itself. After `\`, a `-` then an optional identifier pattern is followed by a parenthesized comma-optional list of patterns for the individual argument unpacks.
 
 ```
-var f = \args(...) -> args.length;
+var f = \-args(...) -> args.length;
 f(1, 2); // 2;
 f(1, 2, 3, 4); // 4
 ```
@@ -114,7 +114,7 @@ Explicit form also allows grouping function parameter between parentheses. It is
 
 ```
 static console;
-console.log(1, 2, \(x y z) -> x, 3, 4);
+console.log(1, 2, \-(x y z)-> x, 3, 4);
 ````
 
 ### Argument Slices
@@ -157,7 +157,7 @@ Fat arrow lexical scope the `this` object:
 
 ```
 var Obj = function\ x =self-> { self.x = x; };
-Obj.prototype.getXGetter = \=self-> \() -> self.x;
+Obj.prototype.getXGetter = \=self-> \ -> self.x;
     
 new Obj(3).getXGetter()(); 
 ```
