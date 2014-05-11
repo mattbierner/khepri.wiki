@@ -13,13 +13,13 @@ During lexing and parsing, Khepri tokenizes prefix ops without whitespace separa
 ```
 var (!~) = (_ > 0);
 
-!!~!!~3;
+!!~!!~~3;
 // Is tokenized to
-!  !~  !  !~  3;
+!  !~  !  !~  ~  3;
 ```
 
 ### Infix Op
-A user defined infix operator must start with a builtin Khepri [operator](Symbols-and-Operators), followed by zero or more of the characters: `?+-*/%|&^<>=!~@`.
+A user defined infix operator must start with a builtin Khepri infix [operator](Symbols-and-Operators), followed by zero or more of the characters: `?+-*/%|&^<>=!~@`.
 
 A user defined infix operator may not be: `->`, `-|`, `|-` which have a special meaning in the language. But you can use ops like `->-` or `-|+`.
 
@@ -53,7 +53,7 @@ The following builtin operators may be extended:
 * `<<\`
 
 #### Precedence
-Infix operators inherit their precedence from the builtin Khepri operator they start with:
+Infix operators inherit their precedence and associativity from the builtin Khepri operator they start with:
 
 ```
 // The prefix for this is `+` so it has same precedence as `+`
@@ -72,7 +72,7 @@ var (<*>) = \f x -> Array.prototype.map.call(x, f);
 Unlike prefix ops, the compiler will not group or split ops, including the case where a binary could be split into a binary and unary.
 
 ```
-// You need a space here or else the compiler thinks you are using a `+?` infix op
+// You need a space here or else the compiler thinks you are using a `+!` infix op
 1 +!false;
 ```
 
@@ -99,10 +99,10 @@ var f = do \ x y -> [x, y];
 f(1, 2); // [1, 2] 
 ```
 
-Or the operator maybe part of a binding unpack :
+Or the operator maybe part of a binding unpack:
 
 ```
-let [(+), (-), (*), (/), (%)] = math in ...;
+let [(+) (-) (*) (/) (%)] = math in ...;
 ```
 
 ### Imports/Exports
@@ -135,7 +135,7 @@ Like identifiers, user defined operators resolve to the current value of the ope
 
 ```
 var (+) = \x y -> [x, y];
-1 + 2; // [x, y];
+1 + 2; // [1, 2];
 
 (+) = (*);
 
@@ -171,7 +171,7 @@ var (**) = Math.pow;
 
 (**)(2, 3); // 8
 
-[1, 2, 3].map(**, 2); // [2, 4, 8]
+[1, 2, 3].map (** 2); // [2, 4, 8]
 ```
 
 Binary ops can also be flipped and curried:
@@ -179,7 +179,7 @@ Binary ops can also be flipped and curried:
 ```
 var (**) = Math.pow;
 
-[1, 2, 3].map(_ ** 2); // [1, 4, 9]
+[1, 2, 3].map (_ ** 2); // [1, 4, 9]
 ```
 
 
@@ -197,5 +197,5 @@ var x, y, x0, y0;
 (((x = a), (y = b), x.eq(y)) && ((x0 = c), (y0 = d), x0.eq(y0)));
 ```
 
-User defined ops add, at most, a function per declaration. As the above example shows, this is pruned if found to be unreachable after inlining. 
+User defined ops add at most one function per declaration. As the above example shows, this is pruned if found to be unreachable after inlining. 
  
