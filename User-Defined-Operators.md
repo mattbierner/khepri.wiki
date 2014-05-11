@@ -128,7 +128,7 @@ package with
 
 
 ### Scoping
-Operators follow the same lexical scoping rules as identifiers.
+Operators follow the same [lexical scoping](lexical-scope) rules as identifiers.
 
 #### Mutation
 Like identifiers, user defined operators resolve to the current value of the operator (although only using [immutable bindings](variable-declarations) is strongly encouraged, especially for operators):
