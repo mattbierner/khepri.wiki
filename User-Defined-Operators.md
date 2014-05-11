@@ -1,6 +1,3 @@
-**This page details an upcoming feature not supported the current  Khepri release V0.24.**
-
-
 Khepri allows the programer to define and use custom prefix unary and infix binary operators. User defined operators behave just like normal ECMAScript operators, and give the language additional expressive power.
 
 ## Operation Declaration
