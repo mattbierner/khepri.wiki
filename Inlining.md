@@ -52,7 +52,7 @@ Calls to functions that use the arguments object can be inlined, but the argumen
 
 ```
 // This function can be inlined and will behave correctly
-var args =: \args(...) -> args;
+var args =: \-args(...)-> args;
 
 var a =: args(1, 2, 3);
 [].prototype.forEach.call(a, console.log);
