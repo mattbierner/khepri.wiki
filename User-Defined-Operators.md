@@ -69,10 +69,11 @@ var (<*>) = \f x -> Array.prototype.map.call(x, f);
 ```
 
 #### Whitespace
-Unlike prefix ops, the compiler will not group or split ops, including the case where a binary could be split into a binary and unary.
+Unlike prefix ops, the compiler will not group or split infix ops. This includes the case where a binary could be split into a binary and unary.
 
 ```
-// You need a space here or else the compiler thinks you are using a `+!` infix op
+// You need a space between `+` and `!`.
+// Otherwise the compiler thinks you are using a `+!` infix op.
 1 +!false;
 ```
 
