@@ -12,10 +12,10 @@ This allows operators to be passed directly to functions:
 ```
 
 ## Currying
-As shorthand for currying a binary operator, you can include curried arguments in the parentheses.
+As shorthand for currying a binary operator, you can include a curried argument in the parentheses. For all operators except binary `.` and `new`, the comma between the operator and the argument is optional
 
 ```
-var add10 = (+, 10);
+var add10 = (+ 10); // could also write (+, 10)
 add10(2); // 12
 ```
 
@@ -43,7 +43,7 @@ f ((+), 1);
 You can flip a binary operator's arguments by prefixing the operator with `_`. Used with currying, this allows the second argument of a binary operator to be curried (think of `_` as the placeholder where the function input will go).
 
 ```
-var div10 = (_ /, 10);
+var div10 = (_ / 10);
 
 div10 60; // 6
 ```
@@ -51,7 +51,7 @@ div10 60; // 6
 For all ops except the keyword operators `new` and `instanceof`, the space between `_` and the operator is optional.
 
 ```
-(_/, 10); // no space needed
+(_ / 10); // no space needed
 
 (_ new, 10); // Without space this becomes` (_new, 10)` where `_new` is an identifier.
 ```
@@ -137,18 +137,16 @@ for (var i = 0; i < 10000; i = i + 1)
     f(i, __add);
 ```
 
-Multiple instances of a single, uncured operator will always reference the same function in a file, not across multiple files. So although you can safely set properties or perform equality tests on converted operators in a single file, this behavior is not recommended.
+Multiple instances of a single, uncured operator will always reference the same function in a file, but not across multiple files. Although you can safely set properties or perform equality tests on converted operators within a file, this behavior is not recommended.
 
 [Inlining](inlining) is used for converted operators, and converted operators that inlining makes unreachable will not be added to the header.
 
 ```
-// Input
+// Input ----
 (+)(2, 3);
 (+, 2);
-```
 
-```
-// Output
+// Output ----
 6;
 \y -> 2 + y;
 ```
