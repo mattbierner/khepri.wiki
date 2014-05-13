@@ -169,3 +169,10 @@ var Vec2 = function\x y =self-> { self.x = x; self.y = y; };
 
 Vec2.prototype.scale = \s ={x y}-> new Vec2(s * x, s * x);
 ```
+
+By simply adding or removing the `=`, you can switch between a function that takes the `this` object as an argument to a function that is called on the `this` object.
+
+```
+scaleThis = \s ={x y} -> new Vec2(s * x, s * x);
+scaleArg  = \s  {x y} -> new Vec2(s * x, s * x);
+```
