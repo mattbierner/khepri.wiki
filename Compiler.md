@@ -40,7 +40,7 @@ $ khepri lib/
 ```
 
 ### Output File
-The `-o` flag specified an output file
+The `-o` flag specifies an output file
 
 ```
 # read my_file.kep and write to my_file.js
