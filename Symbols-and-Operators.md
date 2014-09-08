@@ -393,5 +393,5 @@ Operator precedence from lowest to highest:
 20. `f x` - function application - left
 21. `@` - left
 22. `new` - left
-23. ``x.z`, `x.(z)`, `f(x)`, `f(x, y)` - left
+23. ``x.z`, `x.(z)`, `x.?z`, `x.?(z)`, `f(x)`, `f(x, y)` - left
 24. `(1 + 2)` - grouping - nonassociative
