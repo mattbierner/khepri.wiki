@@ -9,7 +9,7 @@
 * [Unpacks](unpack-patterns)
   * [Object and Array Unpacks](unpack-patterns#array-pattern)
   * [Slice Unpacks](unpack-patterns#slice-unpack)
-  * [Checked object unpacks](Unpack-Patterns#checked-object-patterns)
+  * [Checked Object Unpacks](Unpack-Patterns#checked-object-patterns)
 * [Symbols and Operators](Symbols-and-Operators)
   * [Partial Application](Symbols-and-Operators#---partial-application-operator)
   * [Compose](Symbols-and-Operators#-and----forward-composition-operator)
