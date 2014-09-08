@@ -71,7 +71,7 @@ var swapAB =  \{a b} -> ({'a': b, 'b': a});
 ```
 
 ## Checked Object Patterns
-Prefixing an object pattern with a `?` creates a checked object pattern. Checked object pattern use checked member accessors to ensure that the object being unpacked is a valid object.
+Prefixing an object pattern with a `?` creates a checked object pattern. Checked object pattern use [checked member accessors](Symbols-and-Operators#-x---checked-member-access) to ensure that the object being unpacked is a valid object.
 
 ```
 // Normally, this would crash
