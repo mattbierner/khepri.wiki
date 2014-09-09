@@ -18,8 +18,8 @@ var getX = (.x);
 getX { x : 3}; // 3
 ```
 
-## Currying
-As shorthand for currying a binary operator, you can include a curried argument in the parentheses. For all operators except binary `.` and `new`, the comma between the operator and the argument is optional
+## Partial Application
+As shorthand for partially applying a binary operator, you can include a curried argument in the parentheses. For all operators except binary `.` and `new`, the comma between the operator and the argument is optional
 
 ```
 var add10 = (+ 10); // could also write (+, 10)
