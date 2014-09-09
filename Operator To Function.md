@@ -112,7 +112,7 @@ Note that logical operators, like regular functions, do not use short-circuit ev
 * `?`
 
 ## Output
-Converting an operator to a function will add at most one declaration per operator to the header of the output file (Non-computed member is the one exception):
+Converting an operator to a function will add at most one declaration per operator to the header of the output file:
 
 ```
 // Input
