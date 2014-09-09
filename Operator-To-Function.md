@@ -97,6 +97,7 @@ Note that logical operators, like regular functions, do not use short-circuit ev
 * `!==`
 * `&&`
 * `||`
+* `??`
 * `|>`
 * `<|`
 * `\>`
