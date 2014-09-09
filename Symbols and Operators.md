@@ -56,6 +56,29 @@ Logical and using short circuit  evaluation. Left associative.
 
 Ternary operators with short circuit evaluation. Evaluate `cond` and if it is true, return result from `suc`, otherwise return result from `alt`. Right associative.
 
+
+### `??` - Check Operator
+`o ?? f`, `o ?? .a.b.c`
+
+The checked operator evaluates and applies the RHS to the LHS only when the LHS is truthy.
+
+```
+var (??) = \o f -> o && f o;
+```
+
+Like other logical ops, the RHS is only evaluated when the LHS is truthy.
+
+One application of the `??` operator is writing safe member accessors expressions:
+
+```
+var o = null;
+o??.a.b.c; // null
+
+var getXSafe = (_ ?? .x);
+getXSafe {'x': 3}; // 3
+getXSafe null; // null
+```
+
 ## Relational Operators
 
 ### `==` - Equality
@@ -157,31 +180,6 @@ x.y.z; // (x.y).z
 w.x.(0).z; // ( (w.x).(0) ).z
 ```
 
-### `.?`, `.?(x)` - Checked Member Access
-`o.?x`, `o.?(0)`, `o.?(x + 1)`
-
-Same behavior as regular member accessor, but checks to ensure that the based is a valid object before accessing its property.
-
-```
-var (.?) = \o prop -> (o && o.(prop));
-``` 
-
-Checked member accusers have the precedence and associativity as regular member accessors.
-
-The base object will always be evaluated once. Computed properties values will be evaluated at most once, depending on if the base object is valid.
-
-```
-var o = null;
-o.?(f()); // f() never evaluated since base is null.
-```
-
-Any member accessors to the right of a checked accessor in an accessor chain are implicitly checked as well.
-
-```
-o.?x.y;
-// is the same as
-o.?x.?y;
-``` 
 
 ## Function Operators
 
@@ -377,8 +375,8 @@ Operator precedence from lowest to highest:
 4. `:` - left
 5. `let in` - let body, `\ ->` - function body - right  
 6. `?` - conditional expression - left
-7. `||` - left
-8. `&&` - left
+7. `||` - left, lazy
+8. `&&` - left, lazy
 9. `|>` - left, `<|` - right
 10. `\>`, `\>>` - right, `<\`, `<<\` - left
 11. `|` - left
@@ -389,9 +387,10 @@ Operator precedence from lowest to highest:
 16. `<<`, `>>`, `<<<` - left
 17. `+`, `-` - left
 18. `*`, `/`, `%` - left
-19. `!`, `~`, `++`, `--` - right
-20. `f x` - function application - left
-21. `@` - left
-22. `new` - left
-23. ``x.z`, `x.(z)`, `x.?z`, `x.?(z)`, `f(x)`, `f(x, y)` - left
-24. `(1 + 2)` - grouping - nonassociative
+19.  `??` - left, lazy
+20. `!`, `~`, `++`, `--` - right
+21. `f x` - function application - left
+22. `@` - left
+23. `new` - left
+24. ``x.z`, `x.(z)`, `f(x)`, `f(x, y)` - left
+25. `(1 + 2)` - grouping - nonassociative
