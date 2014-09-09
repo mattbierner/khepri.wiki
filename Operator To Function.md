@@ -19,7 +19,7 @@ getX { x : 3}; // 3
 ```
 
 ## Partial Application
-As shorthand for partially applying a binary operator, you can include a curried argument in the parentheses. For all operators except binary `.` and `new`, the comma between the operator and the argument is optional
+As shorthand for [partially applying](https://github.com/mattbierner/khepri/wiki/Symbols-and-Operators#---partial-application-operator) a binary operator, you can include a curried argument in the parentheses. For all operators except binary `.` and `new`, the comma between the operator and the argument is optional
 
 ```
 var add10 = (+ 10); // could also write (+, 10)
@@ -63,11 +63,9 @@ For all ops except the keyword operators `new` and `instanceof`, the space betwe
 (_ new, 10); // Without space this becomes` (_new, 10)` where `_new` is an identifier.
 ```
 
-This syntax only applies to binary operators.
 
-
-## Operators
-The following operators can be converted to functions.
+## Supported Operator
+The following operators can be converted to functions (along with any user [user defined operator](User-Defined-Operators) derived from these operators).
 
 Note that logical operators, like regular functions, do not use short-circuit evaluation once they are converted to functions.
 
