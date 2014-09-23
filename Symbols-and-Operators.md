@@ -377,7 +377,7 @@ Operator precedence from lowest to highest:
 6. `?` - conditional expression - left
 7. `||` - left, lazy
 8. `&&` - left, lazy
-9. `|>` - left, `<|` - right
+9. `|>` `|>>` - left, `<|` `<<|` - right
 10. `\>`, `\>>` - right, `<\`, `<<\` - left
 11. `|` - left
 12. `^` - left 
