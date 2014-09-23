@@ -51,14 +51,16 @@ sqr 2;
 Calls to functions that use the arguments object can be inlined, but the arguments object will be a Javascript array of values. Code should only use number index member lookups on the arguments object, and should never depend on arguments object replacement behavior.
 
 ```
-// This function can be inlined and will behave correctly
 var args =: \-args(...)-> args;
 
+// This call can be inlined and will always behave correctly
 var a =: args(1, 2, 3);
 [].prototype.forEach.call(a, console.log);
 ```
 
 ```
+var args =: \-args(...)-> args;
+
 // This may work correctly if the function is inlined,
 // but not for regular calls.
 var a =: args(1, 2, 3);
