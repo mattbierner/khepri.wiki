@@ -37,7 +37,8 @@
 
 ### Other
 * [Other Differences From ECMAScript](Other-Differences-From-ECMAScript)
-* [Useful metasyntax][meta syntax]
+* [Useful syntax][useful-syntax]
+
 ## Tools
 
 ### Compiler
