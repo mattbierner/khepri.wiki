@@ -87,6 +87,20 @@ label @ 'Arguments' <|
            expression |> expected@'argument'))
 ```
 
+## Safe Accessor Expression
+Using the `??` operator and a dot expression allows safe accessor expression to be written.
+
+```
+// This will crash if any of these members is not an object
+a.b.c.d.e; 
+```
+
+But the `??` only evaluates its left hand side, if the right hand side is a valid object.
+
+```
+// No matter what these members are, we wont crash
+a??.b??.c??.d??.e; 
+```
 
 
 [bennu]: https://github.com/mattbierner/bennu
