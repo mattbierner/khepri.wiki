@@ -137,7 +137,7 @@ define([], \() -> {
 });
 ```
 
-'static' only suppresses checks on the global variables, it does not effect the  behavior of the program. 
+`static` only suppresses checks on the global variables, it does not effect the  behavior of the program. 
 
 Use of a global can also be restricted to a block. This may help make intent clearer but does not change the meaning of the actual program
 
