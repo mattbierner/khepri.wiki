@@ -168,3 +168,55 @@ var sum_first_and_last := \[f (...) l] -> f + l;
 
 var last := \[(...) l] -> l;
 ```
+
+### Overhead
+In general, slices generate a single call to `[].prototype.slice` since the type of the argument cannot be determined at compile time.
+
+```
+// input (purposely prevent inlining)
+var rest = \[x ...xs] -> { return xs; };
+rest [1, 2, 3];
+```
+
+```
+// generates
+var rest = (function(__o) {
+    var xs = [].slice.call(__o, 1);
+    return xs;
+});
+rest([1, 2, 3]);
+```
+
+However, if the slice is known to target an array and additionally, for function parameter slices, that the function call can be inlined, no call to `slice` is required.
+
+```
+// input
+var rest = \[x ...xs] -> xs;
+rest [1, 2, 3];
+
+let [_ ...mid _] = [1, 2, 3, 4, 5]
+in mid;
+```
+
+```
+// output
+var __o = [1, 2, 3],
+    xs = [__o[1], __o[2]];
+xs;
+var __o0 = [1, 2, 3, 4, 5],
+    mid = [__o0[1], __o0[2], __o0[3]];
+mid;
+```
+
+Argument slices of inlined function calls will always use the lower overhead version:
+
+```
+var restArgs := \_ ...rest -> rest;
+restArgs(1, 2, 3, 4, 5);
+```
+
+```
+var __args = [1, 2, 3, 4, 5],
+    rest = [__args[1], __args[2], __args[3], __args[4]];
+rest;
+```
