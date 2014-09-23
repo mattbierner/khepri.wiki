@@ -94,7 +94,27 @@ if (x > 0) x := 10; // And error here too.
 for (x := 10 ; ; ) ... // And here.
 ```
 
-This also works with chaining
+Additionally, a binding my only be marked immutable if it was only mutated in the current scope.
+
+```
+var x = 2;
+x = 3;
+if (x)
+{
+   f(x);
+}
+x := 10; // ok, x only mutated in current scope.
+```
+```
+var x = 2;
+if (x)
+{
+   x = 3;
+}
+x := 10; // error, x previously mutated in enclosed scope..
+```
+
+Marking bindings immutable also works with chaining
 
 ```
 var x, y, z;
