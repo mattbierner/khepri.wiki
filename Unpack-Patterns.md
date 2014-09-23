@@ -12,7 +12,7 @@ Khepri introduces syntax to unpack values while binding identifiers. Unpacks all
 ## Identifier Pattern
 Regular ECMAScript identifier name, binds an identifier to a value.
 
-```
+``` javascript
 // Function using identifier patterns `a`, `b`, and `c`.
 // These two are equivalent.
 (\a b c -> [a, b, c])(1, 2); // [1,2,undefined]
