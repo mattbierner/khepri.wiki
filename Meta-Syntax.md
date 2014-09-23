@@ -27,10 +27,9 @@ var forEach := \a f -> a.forEach(f);
 forEach @ [1, 2, 3, 4] \ x ->
     console.log(x);
 
-forEach @ [[1, 2], [2, 3]] \ x -> {
-    forEach @ x \ y -> {
-        ...
-    };
+forEach @ [[1, 2], [2, 3]] \ [a b] -> {
+    console.log(a);
+    console.log(b);
 };
 ```
 
