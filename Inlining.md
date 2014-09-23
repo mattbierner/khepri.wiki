@@ -122,7 +122,7 @@ Khepri can also inline certain curry expressions. Most of the same restrictions 
 with
     x = \a b c -> [a, b, c]
 in {
-    x @1;
+    x @ 1;
     x @ 1 @ 2;
     x @ 1 @ 2 @ 3 @ alert 'this is not evaluated';
 }
@@ -130,9 +130,6 @@ in {
 
 ```
 // Output
-var x = (function(a, b, c) {
-    return [a, b, c];
-});
 (function(b, c) {
     return [1, b, c];
 });
