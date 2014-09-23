@@ -118,15 +118,17 @@ Khepri can also inline certain curry expressions. Most of the same restrictions 
 * Additionally, the target of the curry must not use the argument unpack.
 
 ```
+// Input
 with
-    x = \a b c ->[a, b, c]
+    x = \a b c -> [a, b, c]
 in {
     x @1;
     x @ 1 @ 2;
     x @ 1 @ 2 @ 3 @ alert 'this is not evaluated';
 }
+```
 
-
+```
 // Output
 var x = (function(a, b, c) {
     return [a, b, c];
