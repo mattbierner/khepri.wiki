@@ -87,7 +87,7 @@ label @ 'Arguments' <|
            expression |> expected@'argument'))
 ```
 
-## Safe Accessor Expression
+## Safe Accessor Expressions
 Using the `??` operator and a dot expression allows safe accessor expression to be written.
 
 ```
