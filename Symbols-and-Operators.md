@@ -335,6 +335,14 @@ var f = (+ 10),
 (0 |> g) ? 10 |> f : 5 |> f // (0 |> g) ? (10 |> f) : (5 |> f); // 15
 ```
 
+## `|>>` - PipeN Operator
+Apply an array-like of zero or more args to a function.
+
+```
+var (|>>) := \args f -> f.apply(null, args);
+```
+
+
 ## `<|` - Reverse Pipe Operator
 The `<|` operator behaves the same as the pipe operator with its arguments flipped:
 
@@ -363,6 +371,13 @@ var f = (+ 10),
 g <| 10; // 5
 
 f <| 10 |> g; // g(f(10)); // 10
+```
+
+## `<<|` - Reverse PipeN Operator
+Apply an array-like of zero or more args to a function.
+
+```
+var (<<|) := \f args -> f.apply(null, args);
 ```
 
 
