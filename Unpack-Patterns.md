@@ -33,7 +33,7 @@ add([1, 2]); // 3
 
 No type checks are performed so it is possible to pass in array like objects or invalid objects:
 
-```
+```javascript
 var first = \[x] -> x;
 first("abc"); // a
 first({'0': 10, '1': 2}); // 10
