@@ -88,7 +88,7 @@ label @ 'Arguments' <|
 ```
 
 ## Safe Accessor Expressions
-Using the `??` operator and a dot expression allows safe accessor expression to be written.
+Using the `??` operator and a [dot expression][dot-expressions] allows safe accessor expression to be written.
 
 ```
 // This will crash if any of these members is not an object
