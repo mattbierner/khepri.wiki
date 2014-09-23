@@ -37,7 +37,7 @@
 
 ### Other
 * [Other Differences From ECMAScript](Other-Differences-From-ECMAScript)
-* [Useful syntax][useful-syntax]
+* [Useful syntax](useful-syntax) - How Khepri language elements can be used together to build more expressive code. 
 
 ## Tools
 
