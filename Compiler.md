@@ -109,3 +109,25 @@ $ khepri lib -o dist --package_manager=amd
 ```
 
 Specify which package manager Khepri should generate output for.
+
+
+## Why is the Compiler So Damn Slow?
+When I wrote the Khepri compiler, I asked myself, "Is it possible to implement a language transformer in Javascript, using only functional programming techniques"? A fully functional implementation turns out to be a fairly elegant solution in many areas, but it does have a serious performance tradeoff.
+
+A few interesting points about the compiler:
+* The AST is never mutated. Instead, the compiler uses [Neith][neith] to zipper the AST and transform it immutably.
+* In fact, mutation is not used internally by the compiler.
+** Even data structures such as maps are stored in using an immutable [HAMT][HAMTs].
+* The compiler uses [Akh][akh] monads to simply implementation. Again, these monadic computations do not mutate anything, and also require a huge number of function calls to evaluate (specifically the state monad). 
+** Normally all these calls would blow up the stack, so Akh has to use a trampoline that can invoke thunks in fixed stack space.
+
+Additionally, Khepri is parsed and lexed using [Bennu][bennu] parser combinators. These also require a huge number of function calls for continuation passing. Especially for lexing, using parser combinations may be a bit silly. 
+
+The end result is a fully functional compiler. It does not perform too well, but has a rather interesting implementation.
+
+Performance was never goal of this project. If anyone is interested enough in the language and concerned about performance, please consider forking the existing compiler code and making use of more standard Javascript conventions.
+
+[akh]: http://akh-js.com/
+[bennu]: https://github.com/mattbierner/bennu
+[hamt]: https://github.com/mattbierner/hamt
+[neith]: https://github.com/mattbierner/neith
