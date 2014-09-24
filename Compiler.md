@@ -117,9 +117,9 @@ When I wrote the Khepri compiler, I asked myself, "Is it possible to implement a
 A few interesting points about the compiler:
 * The AST is never mutated. Instead, the compiler uses [Neith][neith] to zipper the AST and transform it immutably.
 * In fact, mutation is not used internally by the compiler at all.
-** Even data structures such as maps are stored in using an immutable [HAMTs][HAMT].
+  * Even data structures such as maps are stored in using an immutable [HAMTs][HAMT].
 * The compiler uses [Akh][akh] monads to simply implementation. Again, these monadic computations do not mutate anything, and also require a huge number of function calls to evaluate (specifically the state monad). 
-** Normally all these calls would blow up the stack, so Akh has to use a trampoline that can invoke thunks in fixed stack space.
+  * Normally all these calls would blow up the stack, so Akh has to use a trampoline that can invoke thunks in fixed stack space.
 
 Additionally, Khepri is parsed and lexed using [Bennu][bennu] parser combinators. These also require a huge number of function calls for continuation passing. Especially for lexing, using parser combinations may be a bit silly. 
 
