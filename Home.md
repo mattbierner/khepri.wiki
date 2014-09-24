@@ -46,6 +46,7 @@
   * [Input and Output](compiler#input-and-output)
   * [File watching](compiler#file-watching) - Auto compile changed files
   * [Flags](compiler#flags)
+  * [Why is the Compiler So Damn Slow?](compiler#why-is-the-compiler-so-damn-slow)
 * [Compiler Optimizations](compiler-optimizations)
   * [Inlining](inlining)
 
