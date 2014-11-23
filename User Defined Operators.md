@@ -14,7 +14,7 @@ During lexing and parsing, Khepri tokenizes prefix ops without whitespace separa
 var (!~) = (_ > 0);
 
 !!~!!~~3;
-// Is tokenized to
+// Is evaluated as
 !  !~  !  !~  ~  3;
 ```
 
