@@ -3,7 +3,7 @@ Khepri allows the programer to define and use custom prefix unary and infix bina
 ## Operation Declaration
 
 ### Prefix Op
-A user defined prefix operator must start with one of: `~`, `~`, `++`, `--`, followed by zero or more of the characters: `?+-*/%|&^<>=!~@`
+A user defined prefix operator must start with one of: `~`, `!`, `++`, `--`, followed by zero or more of the characters: `?+-*/%|&^<>=!~@`
 
 Prefix ops all have the same precedence.
 
