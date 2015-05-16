@@ -38,7 +38,7 @@ An constant expression:
 * Is composed only of primitives (string, number, boolean) or values that constant propagation and reduction can make primitives.
 
 ## Binding Reachability
-In order to generate more efficient output, the Khepri compiler automatically prunes any bindings that are never used.
+In order to generate more efficient output, the Khepri compiler can automatically prune any bindings that are never used. This is enabled with the `--prune` compiler flag.
 
 ```
 // Input
