@@ -48,19 +48,4 @@ let x = [], y = 2, z = x.(y) in x;
 let x = [] in x;
 ```
 
-Assignment expressions are not counted in reachability checks.
-
-```
-// Input
-var x = 0;
-x = 1;
-x = x + 3;
-var y = 0;
-x = y + 1;
-y;
-```
-```
-// Output (before constant prop), prunes x
-var y = 0;
-y;
-```
+Note that builtins are always pruned regardless of the `--prune` flag.
