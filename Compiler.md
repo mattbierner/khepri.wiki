@@ -110,6 +110,12 @@ $ khepri lib -o dist --package_manager=amd
 
 Specify which package manager Khepri should generate output for.
 
+### `--prune`
+```
+$ khepri lib -o dist --prune
+```
+
+Prune unreachable symbols. Defaults to false.
 
 ## Why is the Compiler So Damn Slow?
 When I wrote the Khepri compiler, I asked myself, "Is it possible to implement a language transformer in Javascript using only functional programming techniques"? A fully functional implementation turns out not only to be possible, but also a fairly elegant solution for many problems. But it does have a serious performance tradeoff.
