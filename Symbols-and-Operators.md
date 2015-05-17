@@ -25,7 +25,7 @@ Javascript's `-` operator. Subtracts the rhs from the lhs. Left associative.
 Javascript's `*` operator. Multiplies two arguments. Left associative.
 
 ### `/` - Division
-`a + b`
+`a / b`
 
 Javascript's `/` operator. Divides the LHS by the RHS. Left associative.
 
